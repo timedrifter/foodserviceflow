@@ -140,6 +140,7 @@
       align-items: center;
       justify-content: center;
       padding: 0.9rem 1.85rem;
+      margin-bottom: 2.25rem;
       border-radius: 999px;
       font-size: 0.95rem;
       font-weight: 600;
@@ -148,21 +149,11 @@
       background: linear-gradient(100deg, var(--bar-blue), var(--bar-violet), var(--bar-pink));
       background-size: 160% 160%;
       box-shadow: 0 12px 28px rgba(155, 81, 224, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background-position 0.35s ease;
-    }
-
-    .cta:hover {
-      transform: translateY(-2px);
-      background-position: 100% 50%;
-      box-shadow: 0 16px 34px rgba(244, 63, 142, 0.38);
-    }
-
-    .cta:active {
-      transform: translateY(0);
+      cursor: default;
+      user-select: none;
     }
 
     footer {
-      margin-top: 2.5rem;
       padding-top: 1.25rem;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       color: #6b7280;
@@ -193,9 +184,9 @@
       We're putting the finishing touches on something built to keep service moving.
     </p>
 
-    <a class="cta"
-      Launch Updates Coming
-    </a>
+    <div>
+      <span class="cta" role="status">Launch Updates Coming</span>
+    </div>
 
     <footer>© 2026 Food Service Flow · foodserviceflow.app</footer>
   </main>
