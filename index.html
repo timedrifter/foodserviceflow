@@ -1,241 +1,1757 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Food Service Flow — Food Truck, Pop-Up &amp; Restaurant Workflow App</title>
-  <meta name="description" content="Manage prep checklists, inventory, barcode scanning, OCR receipt tracking, and Square POS in one native iOS and Android app. Works without an internet connection." />
-  <meta name="keywords" content="food truck app, pop-up food stand app, restaurant operations app, kitchen workflow app, prep checklist, restaurant inventory tracker, receipt scanner OCR, food cost calculator, Square POS companion, standalone restaurant app" />
-  <link rel="canonical" href="https://foodserviceflow.app/" />
-  <link rel="icon" type="image/png" href="icon.png" />
-
-  <!-- Open Graph / Social Previews -->
+  <title>Food Service Flow — Standalone Kitchen Ops, Receipt OCR & Live Costing</title>
+  <meta name="description" content="Originally built to run a real pop-up proof of concept. Food Service Flow is a standalone, offline-ready, privacy-first kitchen operations, receipt OCR, live costing, Cash POS, and KDS app for iOS." />
+  <meta property="og:title" content="Food Service Flow — Run Every Shift Without the Chaos" />
+  <meta property="og:description" content="Offline receipt OCR, guided shift timelines, live plate costing, zero-fee Cash POS, and KDS in a sub-20MB standalone app. $400 one-time perpetual license." />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Food Service Flow" />
-  <meta property="og:title" content="Food Service Flow — Run Your Day. Track Your Costs. Know Your Profits." />
-  <meta property="og:description" content="Native iOS and Android workflows for food trucks, pop-ups, and small kitchens. Checklists, inventory, receipt OCR, and calculators that work with no internet required." />
-  <meta property="og:url" content="https://foodserviceflow.app/" />
-  <meta property="og:image" content="https://foodserviceflow.app/og-image.png" />
+  <meta property="og:url" content="https://foodserviceflow.app" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
 
-  <!-- Twitter/X Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Food Service Flow — Run Your Day. Track Your Costs. Know Your Profits." />
-  <meta name="twitter:description" content="Native iOS and Android workflows for food trucks, pop-ups, and small kitchens. Checklists, inventory, receipt OCR, and calculators—no internet required." />
-  <meta name="twitter:image" content="https://foodserviceflow.app/og-image.png" />
-
-  <!-- Schema Markup (JSON-LD) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "name": "Food Service Flow",
-        "url": "https://foodserviceflow.app"
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "Food Service Flow",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "iOS, Android",
-        "description": "Standalone native mobile app for food trucks, pop-ups, and small restaurants featuring prep checklists, inventory tracking, barcode scanning, OCR receipt scanning, calculators, and Square POS tools. Works without an internet connection.",
-        "url": "https://foodserviceflow.app",
-        "offers": {
-          "@type": "Offer",
-          "description": "Flexible monthly, yearly, and full lifetime purchase options"
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            slatebg: '#0f172a',
+            slatecard: '#1e293b',
+            brandorange: '#f97316',
+            brandorangehover: '#ea580c',
+            brandemerald: '#10b981',
+          }
         }
       }
-    ]
-  }
+    };
   </script>
 
-  <!-- Apple Smart App Banner (uncomment once live on the App Store) -->
-  <!-- <meta name="apple-itunes-app" content="app-id=6853626134"> -->
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
   <style>
+    /* ==========================================================================
+       Base Theme & Glassmorphism Surfaces
+       ========================================================================== */
     :root {
-      --bg: #08080a;
-      --silver: #e5e7eb;
-      --silver-muted: #9ca3af;
-      --border: rgba(229, 231, 235, 0.14);
-
-      /* Palette echoed from icon.png */
-      --bar-blue: #1e88ff;
-      --bar-violet: #9b51e0;
-      --bar-pink: #f43f8e;
-      --bar-amber: #ffae2b;
-      --bar-green: #38d97c;
-      --bar-red: #f24848;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+      --bg-primary: #0f172a;
+      --surface-card: rgba(30, 41, 59, 0.78);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --text-primary: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-orange: #f97316;
+      --accent-orange-hover: #ea580c;
+      --accent-emerald: #10b981;
     }
 
     body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 2rem 1.25rem;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 18% 20%, rgba(30, 136, 255, 0.16), transparent 42%),
-        radial-gradient(circle at 82% 24%, rgba(244, 63, 142, 0.15), transparent 40%),
-        radial-gradient(circle at 50% 88%, rgba(56, 217, 124, 0.12), transparent 44%);
-      color: var(--silver);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
     }
 
-    .card {
+    .glass-card {
+      background: var(--surface-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .hero-glow {
+      background: radial-gradient(circle at 70% 30%, rgba(249, 115, 22, 0.14), transparent 55%),
+                  radial-gradient(circle at 20% 70%, rgba(16, 185, 129, 0.08), transparent 50%);
+    }
+
+    /* ==========================================================================
+       Knight Rider Scanning Probe Animation (Home Screen Mockup)
+       ========================================================================== */
+    .probe-track {
       position: relative;
-      width: 100%;
-      max-width: 560px;
-      padding: 3rem 2.5rem 2.25rem;
-      border-radius: 28px;
-      background: linear-gradient(160deg, rgba(24, 24, 30, 0.92), rgba(11, 11, 14, 0.96));
-      border: 1px solid var(--border);
-      box-shadow:
-        0 30px 70px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      text-align: center;
+      height: 5px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 9999px;
       overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.18);
     }
 
-    .card::before {
-      content: "";
+    .probe-beam {
       position: absolute;
       top: 0;
       left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(
-        90deg,
-        var(--bar-blue),
-        var(--bar-violet),
-        var(--bar-pink),
-        var(--bar-amber),
-        var(--bar-green),
-        var(--bar-red)
-      );
+      width: 34%;
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, transparent 0%, #ef4444 25%, #f97316 50%, #ef4444 75%, transparent 100%);
+      box-shadow: 0 0 12px 2px rgba(249, 115, 22, 0.85), 0 0 20px 4px rgba(239, 68, 68, 0.55);
+      animation: knightRiderSweep 2.2s ease-in-out infinite alternate;
     }
 
-    .app-icon {
-      width: 88px;
-      height: 88px;
-      object-fit: cover;
-      border-radius: 20px;
-      margin-bottom: 1.5rem;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    .probe-paused .probe-beam {
+      animation-play-state: paused;
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.4rem 0.9rem;
-      margin-bottom: 1.25rem;
-      border-radius: 999px;
-      border: 1px solid rgba(229, 231, 235, 0.16);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--silver);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+    @keyframes knightRiderSweep {
+      0% { transform: translateX(-15%); }
+      100% { transform: translateX(210%); }
     }
 
-    .badge::before {
-      content: "";
-      width: 7px;
-      height: 7px;
+    /* ==========================================================================
+       Floating Callout Chips & Pulse Dot
+       ========================================================================== */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .float-chip-1 { animation: floatSlow 5.5s ease-in-out infinite; }
+    .float-chip-2 { animation: floatSlow 6.5s ease-in-out infinite 1.2s; }
+    .float-chip-3 { animation: floatSlow 6s ease-in-out infinite 2.4s; }
+
+    /* ==========================================================================
+       Infinite Concept Marquee Ticker
+       ========================================================================== */
+    .marquee-container {
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 0.75rem;
+      animation: marqueeScroll 42s linear infinite;
+    }
+
+    .marquee-container:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       Scroll Reveal Transitions
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       Custom Range Sliders for ROI Calculator
+       ========================================================================== */
+    input[type="range"].fsf-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      outline: none;
+    }
+
+    input[type="range"].fsf-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      background: var(--bar-green);
-      box-shadow: 0 0 10px var(--bar-green);
+      background: #f97316;
+      cursor: pointer;
+      border: 2px solid #f8fafc;
+      box-shadow: 0 0 10px rgba(249, 115, 22, 0.5);
+      transition: transform 0.15s ease;
     }
 
-    h1 {
-      font-size: clamp(2rem, 5vw, 2.75rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-bottom: 1.1rem;
-      background: linear-gradient(180deg, #ffffff 30%, #c9ced6 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    input[type="range"].fsf-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
     }
 
-    p {
-      max-width: 44ch;
-      margin: 0 auto 2rem;
-      color: var(--silver-muted);
-      font-size: 1.02rem;
-      line-height: 1.65;
+    input[type="range"].fsf-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #f97316;
+      cursor: pointer;
+      border: 2px solid #f8fafc;
+      box-shadow: 0 0 10px rgba(249, 115, 22, 0.5);
     }
 
-    .cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.9rem 1.85rem;
-      margin-bottom: 2.25rem;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-decoration: none;
-      color: #ffffff;
-      background: linear-gradient(100deg, var(--bar-blue), var(--bar-violet), var(--bar-pink));
-      background-size: 160% 160%;
-      box-shadow: 0 12px 28px rgba(155, 81, 224, 0.35);
-      cursor: default;
-      user-select: none;
-    }
-
-    footer {
-      padding-top: 1.25rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      color: #6b7280;
-      font-size: 0.82rem;
-      letter-spacing: 0.01em;
-    }
-
-    @media (max-width: 480px) {
-      .card {
-        padding: 2.25rem 1.5rem 1.75rem;
-        border-radius: 22px;
+    /* ==========================================================================
+       Reduced Motion Accessibility Support
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
       }
     }
   </style>
 </head>
-<body>
-  <main class="card">
-    <img class="app-icon" src="icon.png" alt="Food Service Flow icon" />
+<body class="antialiased selection:bg-orange-500/30 selection:text-orange-200">
 
-    <div>
-      <span class="badge">COMING SOON</span>
+  <!-- ========================================================================
+       1. STICKY TOP NAVIGATION
+       ======================================================================== -->
+  <header class="sticky top-0 z-50 border-b border-slate-400/15 bg-slate-900/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Mark (Real icon.png with faithful inline SVG fallback) -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative w-10 h-10 rounded-[11px] p-[1.5px] bg-gradient-to-br from-blue-500/70 via-slate-700/60 to-orange-500/70 shadow-lg shadow-blue-500/10 group-hover:scale-105 transition-transform shrink-0">
+            <img
+              src="icon.png"
+              alt="Food Service Flow App Icon"
+              class="w-full h-full rounded-[9.5px] object-cover bg-black block"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <!-- Faithful inline SVG fallback replicating icon.png -->
+            <svg class="hidden w-full h-full rounded-[9.5px] bg-black" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Food Service Flow App Icon">
+              <defs>
+                <linearGradient id="navBar2" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#8b5cf6" />
+                  <stop offset="100%" stop-color="#ec4899" />
+                </linearGradient>
+                <linearGradient id="navBar3" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f43f5e" />
+                  <stop offset="50%" stop-color="#f97316" />
+                  <stop offset="100%" stop-color="#facc15" />
+                </linearGradient>
+              </defs>
+              <rect width="100" height="100" rx="22" fill="#0b0d11" />
+              <!-- Left Smartphone Outline -->
+              <rect x="14" y="16" width="42" height="68" rx="9" stroke="#e2e8f0" stroke-width="3.2" fill="#0b0d11" />
+              <line x1="30" y1="22" x2="40" y2="22" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" />
+              <!-- 5 Stacked Color Bars -->
+              <rect x="20" y="29" width="30" height="7.5" rx="3.2" fill="#2563eb" />
+              <rect x="20" y="39.5" width="30" height="7.5" rx="3.2" fill="url(#navBar2)" />
+              <rect x="20" y="50" width="30" height="7.5" rx="3.2" fill="url(#navBar3)" />
+              <rect x="20" y="60.5" width="30" height="7.5" rx="3.2" fill="#4ade80" />
+              <rect x="20" y="71" width="30" height="7.5" rx="3.2" fill="#ef4444" />
+              <!-- Right Slotted Kitchen Spatula -->
+              <path d="M64 25 C64 22.5 66.5 21 70 21 H79 C82.5 21 85 22.5 85 25 L83.5 41 C83 45 79.5 48 77.5 49.5 L79.5 78 C79.8 81 77.5 83.5 74.5 83.5 C71.5 83.5 69.2 81 69.5 78 L71.5 49.5 C69.5 48 66 45 65.5 41 Z" fill="#e2e8f0" />
+              <rect x="68.5" y="27" width="2.4" height="12.5" rx="1.2" fill="#0b0d11" />
+              <rect x="73.3" y="27" width="2.4" height="12.5" rx="1.2" fill="#0b0d11" />
+              <rect x="78.1" y="27" width="2.4" height="12.5" rx="1.2" fill="#0b0d11" />
+              <circle cx="74.5" cy="77.5" r="2.1" fill="#0b0d11" />
+            </svg>
+          </div>
+          <span class="font-bold text-lg tracking-tight text-slate-50">
+            Food <span class="text-blue-400">Service</span> <span class="text-orange-500">Flow</span>
+          </span>
+        </a>
+
+        <!-- Desktop Anchor Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#features" class="hover:text-white transition-colors">Features</a>
+          <a href="#pricing" class="hover:text-white transition-colors">Pricing &amp; ROI</a>
+          <a href="#privacy" class="hover:text-white transition-colors">Privacy</a>
+          <a href="#hardware" class="hover:text-white transition-colors">Hardware</a>
+          <a href="#roadmap" class="hover:text-white transition-colors">Roadmap</a>
+          <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Primary CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="#pricing" class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 active:scale-95 text-white text-sm font-semibold shadow-lg shadow-orange-500/25 transition-all">
+            Own It ($400)
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <h1>Food Service Flow</h1>
-
-    <p>
-      Run your day. Track your costs. Know your profits.<br>
-      Food Service Flow guides you through your daily operations, keeps you organized, and captures important business information along the way.
-    </p>
-
-    <div>
-      <span class="cta" role="status">Launch Updates Coming</span>
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-400/15 bg-slate-900/95 px-4 pt-3 pb-4 space-y-2">
+      <a href="#features" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Features</a>
+      <a href="#pricing" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Pricing &amp; ROI</a>
+      <a href="#privacy" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Privacy</a>
+      <a href="#hardware" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Hardware</a>
+      <a href="#roadmap" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Roadmap</a>
+      <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">FAQ</a>
     </div>
+  </header>
 
-    <footer>© 2026 Food Service Flow · foodserviceflow.app</footer>
+  <main>
+    <!-- ======================================================================
+         2. HERO SECTION (12-Column Desktop / Stacked Mobile)
+         ====================================================================== -->
+    <section class="relative hero-glow pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+          <!-- Left Column (5 Columns) -->
+          <div class="lg:col-span-5 space-y-6 text-center lg:text-left">
+            <!-- Eyebrow Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card text-xs font-semibold tracking-wide text-orange-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Standalone App &middot; Zero Servers &middot; Built for Real Kitchens
+            </div>
+
+            <!-- H1 Headline -->
+            <h1 class="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-slate-50 leading-[1.1]">
+              Run Every Shift <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">Without the Chaos.</span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              Originally built to run my own pop-up proof of concept, Food Service Flow guides you through your day and collects your business info along the way—packing offline receipt OCR, live plate costing, zero-fee Cash POS, and KDS into one sub-20MB standalone app.
+            </p>
+
+            <!-- Dual CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+              <a href="#pricing" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 active:scale-[0.98] text-white font-semibold shadow-xl shadow-orange-500/25 transition-all">
+                See Pricing &amp; Free Trial
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+              <button type="button" onclick="openVideoModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl glass-card hover:bg-slate-800/90 active:scale-[0.98] text-slate-100 font-semibold transition-all">
+                <svg class="w-5 h-5 text-orange-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                </svg>
+                Watch 3-Min Demo
+              </button>
+            </div>
+
+            <!-- Micro-Trust Bar -->
+            <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-xs font-medium text-slate-400">
+              <span class="flex items-center gap-1.5"><span class="text-emerald-400">&#10003;</span> SQLite Local-First</span>
+              <span class="text-slate-600">&middot;</span>
+              <span class="flex items-center gap-1.5"><span class="text-emerald-400">&#10003;</span> Zero Servers</span>
+              <span class="text-slate-600">&middot;</span>
+              <span class="flex items-center gap-1.5"><span class="text-emerald-400">&#10003;</span> iOS Ready</span>
+              <span class="text-slate-600">&middot;</span>
+              <span class="flex items-center gap-1.5"><span class="text-orange-400">&#9679;</span> Android Next</span>
+            </div>
+          </div>
+
+          <!-- Right Column (7 Columns): Interactive iPhone Mockup + Floating Chips -->
+          <div class="lg:col-span-7 relative flex justify-center items-center py-4">
+
+            <!-- Floating Chip 1: Offline Mode (Top-Right) -->
+            <div class="hidden sm:flex float-chip-1 absolute -top-2 right-2 xl:right-8 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+              <span class="text-xs font-semibold text-slate-100">Offline Mode: <span class="text-emerald-400">Active</span></span>
+            </div>
+
+            <!-- Floating Chip 2: Receipt Parsed (Bottom-Left) -->
+            <div class="hidden sm:flex float-chip-2 absolute bottom-16 -left-2 xl:left-4 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl">
+              <span class="text-orange-400">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                </svg>
+              </span>
+              <span class="text-xs font-semibold text-slate-100">Receipt Parsed: <span class="text-orange-400">1.4s &middot; Local</span></span>
+            </div>
+
+            <!-- Floating Chip 3: 3-Yr Savings (Bottom-Right) -->
+            <div class="hidden sm:flex float-chip-3 absolute -bottom-2 right-4 xl:right-10 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl">
+              <span class="text-emerald-400 font-bold text-sm">$</span>
+              <span class="text-xs font-semibold text-slate-100">3-Yr Savings: <span class="text-emerald-400">$5,100+</span></span>
+            </div>
+
+            <!-- Interactive iPhone Frame -->
+            <div class="relative w-full max-w-[360px] rounded-[2.6rem] p-3 bg-slate-950 border-[3px] border-slate-700/80 shadow-2xl shadow-black/70">
+              <!-- Dynamic Island / Notch -->
+              <div class="w-28 h-6 bg-black rounded-full mx-auto mb-2 flex items-center justify-between px-3">
+                <span class="w-2 h-2 rounded-full bg-slate-800"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-700"></span>
+              </div>
+
+              <!-- App Screen Viewport -->
+              <div class="rounded-[2rem] bg-slate-900 border border-slate-800 overflow-hidden">
+                <!-- App Header & Knight Rider Probe -->
+                <div class="px-4 pt-3 pb-3 bg-slate-950/90 border-b border-slate-800">
+                  <div class="flex items-center justify-between mb-2">
+                    <div>
+                      <p class="text-[10px] uppercase tracking-wider text-orange-400 font-bold">Active Shift &middot; Pop-Up Truck #1</p>
+                      <h2 class="text-sm font-bold text-white">Saturday Service Flow</h2>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span id="phone-progress-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                        40%
+                      </span>
+                      <!-- Accessibility Pause/Play Toggle for Knight Rider Probe -->
+                      <button id="probe-toggle-btn" type="button" aria-label="Pause scanning animation" title="Pause/Play scanning probe" class="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors">
+                        <svg id="probe-pause-icon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                        <svg id="probe-play-icon" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Knight Rider Scanning Probe -->
+                  <div id="knight-rider-probe" class="probe-track" aria-hidden="true">
+                    <div class="probe-beam"></div>
+                  </div>
+                  <div class="flex items-center justify-between mt-1.5 text-[10px] text-slate-400">
+                    <span>Tap any phase or task below to test</span>
+                    <span id="phone-completed-count" class="font-mono text-slate-300">4/10 done</span>
+                  </div>
+                </div>
+
+                <!-- Interactive Collapsible Chevron Timeline Phases -->
+                <div id="interactive-timeline" class="p-3 space-y-2 max-h-[405px] overflow-y-auto">
+                  <!-- Populated dynamically by JS for clean state management -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. CONCEPT MARQUEE TICKER (25+ Supported Concepts)
+         ====================================================================== -->
+    <section class="py-8 border-y border-slate-400/15 bg-slate-950/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4 text-center">
+        <p class="text-xs font-semibold uppercase tracking-widest text-slate-400">
+          30+ Pre-Built Concept Templates &mdash; Start Your Shift in Seconds
+        </p>
+      </div>
+      <div class="marquee-container">
+        <div id="concept-marquee-track" class="marquee-track">
+          <!-- Populated by JS (duplicated seamlessly for infinite loop) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. PROBLEM VS. FLOW SPLIT
+         ====================================================================== -->
+    <section class="py-20 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <h2 class="text-3xl sm:text-4xl font-bold text-slate-50 mb-4">Built for Kitchen Reality, Not Corporate Bloat</h2>
+          <p class="text-slate-400 text-base sm:text-lg">
+            When the line is 20 deep and the event Wi-Fi dies, cloud software fails you. Food Service Flow was forged on the line to keep moving no matter what.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 reveal">
+          <!-- Problem Card -->
+          <div class="glass-card rounded-2xl p-6 sm:p-8 border-red-500/20 relative overflow-hidden">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-slate-100">Paper Clipboards, Dead Wi-Fi &amp; $120/mo SaaS Rent</h3>
+            </div>
+            <ul class="space-y-4 text-slate-300 text-sm sm:text-base">
+              <li class="flex items-start gap-3">
+                <span class="text-red-400 font-bold mt-0.5">&#10005;</span>
+                <span>Greasy paper checklists and shoeboxes of vendor receipts that never make it into your spreadsheets.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-red-400 font-bold mt-0.5">&#10005;</span>
+                <span>Cloud POS &amp; KDS subscriptions bleeding $120+/month forever plus $1,500+ in locked proprietary hardware.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-red-400 font-bold mt-0.5">&#10005;</span>
+                <span>Ingredient price spikes quietly erasing your profit margins for weeks before you notice.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-red-400 font-bold mt-0.5">&#10005;</span>
+                <span>Spotty festival or truck Wi-Fi freezing your workflow right in the middle of peak service.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Flow Solution Card -->
+          <div class="glass-card rounded-2xl p-6 sm:p-8 border-emerald-500/30 relative overflow-hidden">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-slate-100">One Standalone Shift Engine You Own</h3>
+            </div>
+            <ul class="space-y-4 text-slate-200 text-sm sm:text-base">
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-400 font-bold mt-0.5">&#10003;</span>
+                <span>Collapsible shift timelines guide you and your staff from Opening to Breakdown—capturing timestamps automatically.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-400 font-bold mt-0.5">&#10003;</span>
+                <span>$400 one-time perpetual license. Run on existing iPhones and budget tablets with $0/month SaaS rent.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-400 font-bold mt-0.5">&#10003;</span>
+                <span>Snap any receipt offline (&lt;2s) to auto-populate inventory and trigger instant plate-cost &amp; margin updates.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-400 font-bold mt-0.5">&#10003;</span>
+                <span>100% local SQLite database. Runs at full speed in Airplane Mode with zero servers collecting your data.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. CORE FEATURE DEEP-DIVES (6 Interactive Tabs)
+         ====================================================================== -->
+    <section id="features" class="py-20 lg:py-24 bg-slate-950/40 border-y border-slate-400/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-orange-400">Complete Operational Suite</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-slate-50 mt-2 mb-4">Enter Once. Feed Everywhere.</h2>
+          <p class="text-slate-400 text-base sm:text-lg">
+            Explore the six interconnected modules that turn daily shift execution into live inventory, costing, and fleet intelligence.
+          </p>
+        </div>
+
+        <!-- Tab Buttons -->
+        <div id="feature-tabs" role="tablist" aria-label="Core Feature Modules" class="flex flex-wrap justify-center gap-2.5 mb-10 reveal">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Active Tab Content Panel -->
+        <div id="feature-panel" class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10 reveal transition-all duration-300">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. TRANSPARENT PRICING & INTERACTIVE 3-YEAR ROI CALCULATOR
+         ====================================================================== -->
+    <section id="pricing" class="py-20 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">7-Day Free Trial Included on All Plans</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-slate-50 mt-2 mb-4">Stop Renting Your Kitchen Software</h2>
+          <p class="text-slate-400 text-base sm:text-lg">
+            Start with a 7-day free trial. Choose flexible monthly billing, save annually, or own Food Service Flow outright with a one-time perpetual license.
+          </p>
+        </div>
+
+        <!-- 3 Pricing Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-16 reveal">
+          <!-- Monthly -->
+          <div class="glass-card rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 mb-4">Flexible</span>
+              <h3 class="text-xl font-bold text-white">Monthly Pass</h3>
+              <div class="mt-4 flex items-baseline gap-1">
+                <span class="text-4xl font-extrabold text-white">$20</span>
+                <span class="text-slate-400 text-sm">/month</span>
+              </div>
+              <p class="text-sm text-slate-400 mt-2">Ideal for seasonal pop-ups and weekend event operators.</p>
+              <ul class="mt-6 space-y-3 text-sm text-slate-300">
+                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> 7-Day Free Trial</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> All 6 Core Operational Modules</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> 30+ Concept Templates &amp; Offline OCR</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> Cancel anytime, keep your local SQLite data</li>
+              </ul>
+            </div>
+            <a href="#final-cta" class="mt-8 w-full inline-flex items-center justify-center px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition-colors">
+              Start 7-Day Free Trial
+            </a>
+          </div>
+
+          <!-- Perpetual License (Most Popular) -->
+          <div class="rounded-2xl p-7 flex flex-col justify-between bg-gradient-to-b from-slate-800/95 to-slate-900 border-2 border-orange-500 shadow-2xl shadow-orange-500/15 relative">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-orange-500 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+              Most Popular &middot; Own It
+            </div>
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-orange-500/15 text-orange-400 mb-4 mt-1">Zero Recurring Fees</span>
+              <h3 class="text-xl font-bold text-white">Perpetual License</h3>
+              <div class="mt-4 flex items-baseline gap-1">
+                <span class="text-5xl font-extrabold text-white">$400</span>
+                <span class="text-slate-400 text-sm">one-time</span>
+              </div>
+              <p class="text-sm text-slate-300 mt-2">Pay once, own it forever. Built for operators who refuse to pay monthly SaaS rent.</p>
+              <ul class="mt-6 space-y-3 text-sm text-slate-200">
+                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> <strong>7-Day Free Trial</strong> before you pay</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> Full Offline Engine, Cash POS &amp; KDS</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> Multi-Cart Fleet SQLite Import/Export</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> Includes future Phase 7 Export Engine update</li>
+              </ul>
+            </div>
+            <a href="#final-cta" class="mt-8 w-full inline-flex items-center justify-center px-5 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm shadow-lg shadow-orange-500/25 transition-all">
+              Own It for $400
+            </a>
+          </div>
+
+          <!-- Annual -->
+          <div class="glass-card rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 mb-4">Save $40/yr</span>
+              <h3 class="text-xl font-bold text-white">Annual Pass</h3>
+              <div class="mt-4 flex items-baseline gap-1">
+                <span class="text-4xl font-extrabold text-white">$200</span>
+                <span class="text-slate-400 text-sm">/year</span>
+              </div>
+              <p class="text-sm text-slate-400 mt-2">Full year of guided shifts, receipt OCR, and live costing.</p>
+              <ul class="mt-6 space-y-3 text-sm text-slate-300">
+                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> 7-Day Free Trial</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> All 6 Core Operational Modules</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> Square POS Sync &amp; Zero-Fee Cash POS</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span> Upgrade to Perpetual anytime</li>
+              </ul>
+            </div>
+            <a href="#final-cta" class="mt-8 w-full inline-flex items-center justify-center px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition-colors">
+              Start 7-Day Free Trial
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive 3-Year ROI Calculator -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10 reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 space-y-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-orange-400">Interactive 3-Year ROI Calculator</span>
+                <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1">See What SaaS Rent Really Costs You</h3>
+                <p class="text-sm text-slate-400 mt-2">
+                  Compare traditional cloud POS/KDS ($60/mo per terminal + $750 proprietary hardware) against Food Service Flow ($400 one-time per location + $150 budget tablets).
+                </p>
+              </div>
+
+              <!-- Slider 1: Locations / Carts -->
+              <div class="space-y-2">
+                <div class="flex justify-between text-sm font-semibold">
+                  <label for="roi-locations" class="text-slate-200">Locations / Carts</label>
+                  <span id="roi-locations-val" class="text-orange-400 font-mono">1</span>
+                </div>
+                <input id="roi-locations" type="range" min="1" max="10" value="1" class="fsf-slider" />
+              </div>
+
+              <!-- Slider 2: Terminals per Location -->
+              <div class="space-y-2">
+                <div class="flex justify-between text-sm font-semibold">
+                  <label for="roi-terminals" class="text-slate-200">Terminals per Location (POS + KDS)</label>
+                  <span id="roi-terminals-val" class="text-orange-400 font-mono">2</span>
+                </div>
+                <input id="roi-terminals" type="range" min="1" max="4" value="2" class="fsf-slider" />
+              </div>
+            </div>
+
+            <!-- Live Comparison Output -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Traditional SaaS -->
+              <div class="rounded-2xl p-5 bg-slate-900/90 border border-red-500/20">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Traditional SaaS POS/KDS (3 Yrs)</p>
+                <p id="roi-saas-total" class="text-3xl font-extrabold text-red-400 mt-2">$5,820</p>
+                <p id="roi-saas-breakdown" class="text-xs text-slate-400 mt-2">$4,320 software rent + $1,500 hardware</p>
+              </div>
+
+              <!-- Food Service Flow -->
+              <div class="rounded-2xl p-5 bg-slate-900/90 border border-emerald-500/30">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Food Service Flow (3 Yrs)</p>
+                <p id="roi-fsf-total" class="text-3xl font-extrabold text-white mt-2">$700</p>
+                <p id="roi-fsf-breakdown" class="text-xs text-slate-400 mt-2">$400 one-time + $300 budget tablets</p>
+              </div>
+
+              <!-- Net Savings Banner -->
+              <div class="sm:col-span-2 rounded-2xl p-6 bg-gradient-to-r from-emerald-500/15 to-orange-500/10 border border-emerald-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-emerald-400">Estimated 3-Year Net Savings</p>
+                  <p class="text-sm text-slate-300 mt-0.5">Money that stays in your pocket instead of recurring fees.</p>
+                </div>
+                <div id="roi-savings-total" class="text-4xl sm:text-5xl font-extrabold text-emerald-400 tracking-tight">
+                  $5,120
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. STANDALONE, PRIVACY-FIRST & SUB-20MB ARCHITECTURE
+         ====================================================================== -->
+    <section id="privacy" class="py-20 lg:py-24 bg-slate-950/40 border-y border-slate-400/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Zero-Server Privacy Pledge</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-slate-50 mt-2 mb-4">We Do Not Maintain Any Servers to Collect Your Data</h2>
+          <p class="text-slate-400 text-base sm:text-lg">
+            Your recipes, vendor pricing, cash drawer counts, and profit margins belong strictly on your device. No mandatory accounts, no telemetry, and a sub-20MB core that flies even in Airplane Mode.
+          </p>
+        </div>
+
+        <!-- Inline SVG Architecture Diagram -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 mb-10 reveal overflow-x-auto">
+          <svg viewBox="0 0 960 220" class="w-full min-w-[680px] h-auto" role="img" aria-label="Local-first SQLite architecture diagram showing Device Input flowing to Local SQLite WAL Mode, Reactive Costing Engine, and Native Share-Sheet Export">
+            <defs>
+              <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f97316" />
+                <stop offset="100%" stop-color="#10b981" />
+              </linearGradient>
+              <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                <polygon points="0 0, 10 3.5, 0 7" fill="#10b981" />
+              </marker>
+            </defs>
+
+            <!-- Node 1: Device Input -->
+            <rect x="20" y="35" width="195" height="150" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+            <text x="117" y="68" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700" letter-spacing="1">1. DEVICE INPUT</text>
+            <text x="117" y="96" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">On-Device Capture</text>
+            <text x="117" y="122" text-anchor="middle" fill="#94a3b8" font-size="12">Camera Receipt OCR</text>
+            <text x="117" y="142" text-anchor="middle" fill="#94a3b8" font-size="12">Cash POS &amp; Checklists</text>
+            <text x="117" y="162" text-anchor="middle" fill="#94a3b8" font-size="12">Square Offline Queue</text>
+
+            <!-- Arrow 1 -->
+            <line x1="215" y1="110" x2="262" y2="110" stroke="url(#arrowGrad)" stroke-width="2.5" marker-end="url(#arrowhead)" />
+
+            <!-- Node 2: Local SQLite -->
+            <rect x="268" y="35" width="205" height="150" rx="16" fill="#0f172a" stroke="#f97316" stroke-width="2" />
+            <text x="370" y="68" text-anchor="middle" fill="#f97316" font-size="11" font-weight="700" letter-spacing="1">2. LOCAL STORAGE</text>
+            <text x="370" y="96" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">SQLite (WAL Mode)</text>
+            <text x="370" y="122" text-anchor="middle" fill="#94a3b8" font-size="12">&lt;20MB Core Engine</text>
+            <text x="370" y="142" text-anchor="middle" fill="#94a3b8" font-size="12">ACID Safe &middot; Zero Cloud</text>
+            <text x="370" y="162" text-anchor="middle" fill="#10b981" font-size="12" font-weight="600">100% Airplane Mode</text>
+
+            <!-- Arrow 2 -->
+            <line x1="473" y1="110" x2="520" y2="110" stroke="url(#arrowGrad)" stroke-width="2.5" marker-end="url(#arrowhead)" />
+
+            <!-- Node 3: Reactive Costing Engine -->
+            <rect x="526" y="35" width="195" height="150" rx="16" fill="#0f172a" stroke="#a855f7" stroke-width="1.5" />
+            <text x="623" y="68" text-anchor="middle" fill="#c084fc" font-size="11" font-weight="700" letter-spacing="1">3. AUTO-LOGIC</text>
+            <text x="623" y="96" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Reactive Costing</text>
+            <text x="623" y="122" text-anchor="middle" fill="#94a3b8" font-size="12">Live Plate &amp; Margin %</text>
+            <text x="623" y="142" text-anchor="middle" fill="#94a3b8" font-size="12">Par Levels &amp; Scaling</text>
+            <text x="623" y="162" text-anchor="middle" fill="#94a3b8" font-size="12">Price-Spike Alerts</text>
+
+            <!-- Arrow 3 -->
+            <line x1="721" y1="110" x2="768" y2="110" stroke="url(#arrowGrad)" stroke-width="2.5" marker-end="url(#arrowhead)" />
+
+            <!-- Node 4: Native Share-Sheet Export -->
+            <rect x="774" y="35" width="166" height="150" rx="16" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+            <text x="857" y="68" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700" letter-spacing="1">4. PORTABILITY</text>
+            <text x="857" y="96" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Share-Sheet Export</text>
+            <text x="857" y="122" text-anchor="middle" fill="#94a3b8" font-size="12">CSV / JSON / PDF</text>
+            <text x="857" y="142" text-anchor="middle" fill="#94a3b8" font-size="12">SQLite Fleet Bundles</text>
+            <text x="857" y="162" text-anchor="middle" fill="#94a3b8" font-size="12">AirDrop / CPA Ready</text>
+          </svg>
+        </div>
+
+        <!-- 3 Privacy Trust Pillars -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="font-bold text-white text-lg mb-2">Zero Mandatory Accounts</h3>
+            <p class="text-sm text-slate-400">Open the app, pick your concept template, and run your shift. No sign-up walls, no password resets, no tracking pixels.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="font-bold text-white text-lg mb-2">Sub-20MB Core Engine</h3>
+            <p class="text-sm text-slate-400">Engineered to run fast and cool on older iPhones and repurposed budget tablets—no bloated web wrappers draining your battery.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="font-bold text-white text-lg mb-2">True Data Ownership</h3>
+            <p class="text-sm text-slate-400">Export your entire SQLite database, CSV ledgers, or PDF logs anytime via the native iOS Share Sheet. Your data never leaves your control.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. BUDGET HARDWARE DEPLOYMENT SECTION
+         ====================================================================== -->
+    <section id="hardware" class="py-20 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-orange-400">Lean Field Setup</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-slate-50 mt-2 mb-4">Skip the $2,000 Proprietary Hardware</h2>
+          <p class="text-slate-400 text-base sm:text-lg">
+            Deploy a complete POS, KDS, and operations station using affordable, off-the-shelf consumer gear you can replace anywhere.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <!-- Card 1 -->
+          <div class="glass-card rounded-2xl p-7">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-5">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Phones &amp; Repurposed Tablets</h3>
+            <p class="text-xs font-semibold text-emerald-400 mb-3">$120 &ndash; $200 (or use what you own)</p>
+            <p class="text-sm text-slate-400">Run Cash POS on your pocket iPhone and mount a budget tablet on the line as a dedicated KDS screen.</p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="glass-card rounded-2xl p-7">
+            <div class="w-12 h-12 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-400 mb-5">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Square &amp; Contactless Readers</h3>
+            <p class="text-xs font-semibold text-emerald-400 mb-3">Plug-and-Play Card Sync</p>
+            <p class="text-sm text-slate-400">Pair a standard Square Bluetooth reader for tap-to-pay card orders while keeping cash sales 100% fee-free natively.</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="glass-card rounded-2xl p-7">
+            <div class="w-12 h-12 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-400 mb-5">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Thermal Printers &amp; Portable Power</h3>
+            <p class="text-xs font-semibold text-emerald-400 mb-3">Outdoor Market &amp; Truck Ready</p>
+            <p class="text-sm text-slate-400">Add an optional Bluetooth ESC/POS thermal printer and a compact portable power station for all-day outdoor pop-ups.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. VIDEO DEMO HUB (Staged for Upcoming 3-Min Master Workflow Video)
+         ====================================================================== -->
+    <section id="demo-video" class="py-20 lg:py-24 bg-slate-950/40 border-y border-slate-400/10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/15 text-orange-400 text-xs font-bold uppercase tracking-wider mb-3">
+            Stitched Demo Video Coming Soon
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-slate-50 mb-3">3-Minute Master Workflow Walkthrough</h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            Watch a full real-world shift from opening checklists to receipt OCR, Cash POS, KDS ticket bumping, and multi-cart SQLite roll-ups.
+          </p>
+        </div>
+
+        <!-- 16:9 Media Stage -->
+        <div class="glass-card rounded-3xl p-3 sm:p-4 reveal">
+          <!--
+            ======================================================================
+            VIDEO EMBED SLOT:
+            When your stitched 3-minute Master Workflow video is ready, replace
+            the placeholder div below with either a YouTube <iframe> or <video> tag:
+
+            <iframe class="w-full aspect-video rounded-2xl"
+              src="https://www.youtube.com/embed/YOUR_VIDEO_ID?rel=0"
+              title="Food Service Flow 3-Minute Demo" frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+
+            OR for self-hosted MP4:
+            <video class="w-full aspect-video rounded-2xl" controls playsinline poster="poster.jpg">
+              <source src="food-service-flow-demo.mp4" type="video/mp4" />
+            </video>
+            ======================================================================
+          -->
+          <div class="relative w-full aspect-video rounded-2xl bg-slate-950 border border-slate-800 flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-tr from-orange-500/10 via-transparent to-emerald-500/10 pointer-events-none"></div>
+            <button type="button" onclick="openVideoModal()" class="relative z-10 w-20 h-20 rounded-full bg-orange-500 hover:bg-orange-600 text-white flex items-center justify-center shadow-2xl shadow-orange-500/40 hover:scale-105 transition-transform mb-5" aria-label="Preview demo video modal">
+              <svg class="w-9 h-9 ml-1" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+              </svg>
+            </button>
+            <h3 id="video-chapter-title" class="relative z-10 text-xl sm:text-2xl font-bold text-white">Master Workflow Video &mdash; Final Stitch In Progress</h3>
+            <p id="video-chapter-desc" class="relative z-10 text-sm text-slate-400 max-w-lg mt-2">
+              Select a chapter below to preview what is covered in the upcoming 3-minute walkthrough.
+            </p>
+          </div>
+
+          <!-- Chapter Preview Pills -->
+          <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
+            <button type="button" onclick="selectVideoChapter(0)" class="video-chap-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-orange-500 text-white transition-colors">0:00 Opening Timeline</button>
+            <button type="button" onclick="selectVideoChapter(1)" class="video-chap-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition-colors">0:45 Offline Receipt OCR</button>
+            <button type="button" onclick="selectVideoChapter(2)" class="video-chap-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition-colors">1:25 Zero-Fee Cash POS</button>
+            <button type="button" onclick="selectVideoChapter(3)" class="video-chap-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition-colors">2:05 Integrated KDS</button>
+            <button type="button" onclick="selectVideoChapter(4)" class="video-chap-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition-colors">2:35 5-Cart Fleet Sync</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         10. 7-PHASE PRODUCT ROADMAP TIMELINE
+         ====================================================================== -->
+    <section id="roadmap" class="py-20 lg:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-orange-400">Transparent Ecosystem Plan</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-slate-50 mt-2 mb-4">7-Phase Product Roadmap</h2>
+          <p class="text-slate-400 text-base sm:text-lg">
+            Every phase builds on the same local-first SQLite schema—scaling cleanly from one iPhone to multi-device kitchens without cloud lock-in.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+          <!-- Phase 1 -->
+          <div class="glass-card rounded-2xl p-6 border-orange-500/40 relative">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-orange-400">Phase 1</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Launching Now</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">iOS Release (App Store Connect)</h3>
+            <p class="text-sm text-slate-400">Core local-first iOS app with Shift Timelines, Offline Receipt OCR, Menu Costing, Cash POS, KDS, Square Sync, and 30+ templates.</p>
+          </div>
+
+          <!-- Phase 2 -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Phase 2</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300">Next Up</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Full Android Parity</h3>
+            <p class="text-sm text-slate-400">Feature-for-feature Android release sharing an identical SQLite schema for lossless iOS &harr; Android backup and fleet transfers.</p>
+          </div>
+
+          <!-- Phase 3 -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-400">Phase 3</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300">Planned</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Home &amp; Lock Screen Widgets</h3>
+            <p class="text-sm text-slate-400">Quick shift status, live food-cost KPIs, fast-action triggers, and a lock-screen KDS ticket priority view for busy line cooks.</p>
+          </div>
+
+          <!-- Phase 4 -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Phase 4</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300">Planned</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Dedicated KDS Companion App</h3>
+            <p class="text-sm text-slate-400">Landscape-first iPadOS and Android tablet KDS syncing over local LAN/P2P with zero internet required.</p>
+          </div>
+
+          <!-- Phase 5 -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-pink-400">Phase 5</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300">Planned</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Operator Companion App</h3>
+            <p class="text-sm text-slate-400">Executive shift pulse dashboard for owners: margin erosion alerts, vendor cost trends, variance checks, and rapid approvals.</p>
+          </div>
+
+          <!-- Phase 6 -->
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Phase 6</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300">Planned</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">watchOS &amp; Wear OS Companions</h3>
+            <p class="text-sm text-slate-400">Hands-free wrist timers, HACCP temperature reminders, and one-tap checklist confirmations during peak rush.</p>
+          </div>
+
+          <!-- Phase 7 (Full Width on LG) -->
+          <div class="glass-card rounded-2xl p-6 md:col-span-2 lg:col-span-3 border-emerald-500/30 bg-gradient-to-r from-slate-800/80 to-emerald-950/30">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Phase 7 &middot; Additive Free Update</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Included with License</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Multi-Format Export Engine (Accounting, Tax-Prep &amp; Printables)</h3>
+            <p class="text-sm text-slate-300">
+              Flexible on-device export templates for CSV, PDF, and JSON: printable menus, station prep sheets, HACCP logs, QuickBooks-ready bundles, and universal owner-level accounting ledgers for effortless year-end tax prep with any CPA.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         11. INTERACTIVE FAQ ACCORDION
+         ====================================================================== -->
+    <section id="faq" class="py-20 lg:py-24 bg-slate-950/40 border-y border-slate-400/10">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-orange-400">Straight Answers</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-slate-50 mt-2">Frequently Asked Questions</h2>
+        </div>
+
+        <div id="faq-accordion" class="space-y-3 reveal">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         12. FINAL CTA BANNER & FOOTER
+         ====================================================================== -->
+    <section id="final-cta" class="py-20 lg:py-24">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl p-8 sm:p-12 lg:p-16 text-center bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 border border-orange-500/30 shadow-2xl relative overflow-hidden reveal">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/15 text-orange-400 text-xs font-bold uppercase tracking-wider mb-5">
+            Launch Updates Coming &middot; iOS App Store
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
+            Run Your Shift. Know Your Costs. Own Your Flow.
+          </h2>
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-8">
+            Start with a 7-day free trial on iOS. Zero servers, zero monthly SaaS bloat, and 100% local ownership of your kitchen data.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#pricing" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold shadow-xl shadow-orange-500/25 transition-all">
+              View Plans ($400 One-Time)
+            </a>
+            <button type="button" onclick="openPrivacyModal()" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-card hover:bg-slate-800 text-slate-200 font-semibold transition-all">
+              Read Zero-Server Privacy Policy
+            </button>
+          </div>
+          <p class="text-xs text-slate-500 mt-6 font-mono">foodserviceflow.app</p>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-400/15 py-10 bg-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-lg p-[1px] bg-gradient-to-br from-blue-500/60 to-orange-500/60 shrink-0">
+          <img
+            src="icon.png"
+            alt="Food Service Flow App Icon"
+            class="w-full h-full rounded-[7px] object-cover bg-black block"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <svg class="hidden w-full h-full rounded-[7px] bg-black" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Food Service Flow App Icon">
+            <defs>
+              <linearGradient id="footBar2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8b5cf6" />
+                <stop offset="100%" stop-color="#ec4899" />
+              </linearGradient>
+              <linearGradient id="footBar3" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f43f5e" />
+                <stop offset="50%" stop-color="#f97316" />
+                <stop offset="100%" stop-color="#facc15" />
+              </linearGradient>
+            </defs>
+            <rect width="100" height="100" rx="22" fill="#0b0d11" />
+            <rect x="14" y="16" width="42" height="68" rx="9" stroke="#e2e8f0" stroke-width="3.2" fill="#0b0d11" />
+            <line x1="30" y1="22" x2="40" y2="22" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" />
+            <rect x="20" y="29" width="30" height="7.5" rx="3.2" fill="#2563eb" />
+            <rect x="20" y="39.5" width="30" height="7.5" rx="3.2" fill="url(#footBar2)" />
+            <rect x="20" y="50" width="30" height="7.5" rx="3.2" fill="url(#footBar3)" />
+            <rect x="20" y="60.5" width="30" height="7.5" rx="3.2" fill="#4ade80" />
+            <rect x="20" y="71" width="30" height="7.5" rx="3.2" fill="#ef4444" />
+            <path d="M64 25 C64 22.5 66.5 21 70 21 H79 C82.5 21 85 22.5 85 25 L83.5 41 C83 45 79.5 48 77.5 49.5 L79.5 78 C79.8 81 77.5 83.5 74.5 83.5 C71.5 83.5 69.2 81 69.5 78 L71.5 49.5 C69.5 48 66 45 65.5 41 Z" fill="#e2e8f0" />
+            <rect x="68.5" y="27" width="2.4" height="12.5" rx="1.2" fill="#0b0d11" />
+            <rect x="73.3" y="27" width="2.4" height="12.5" rx="1.2" fill="#0b0d11" />
+            <rect x="78.1" y="27" width="2.4" height="12.5" rx="1.2" fill="#0b0d11" />
+            <circle cx="74.5" cy="77.5" r="2.1" fill="#0b0d11" />
+          </svg>
+        </div>
+        <span class="font-bold text-slate-200">Food <span class="text-blue-400">Service</span> <span class="text-orange-500">Flow</span></span>
+        <span>&middot;</span>
+        <span>foodserviceflow.app</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#features" class="hover:text-white transition-colors">Features</a>
+        <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+        <a href="#roadmap" class="hover:text-white transition-colors">Roadmap</a>
+        <button type="button" onclick="openPrivacyModal()" class="hover:text-white transition-colors">Privacy Policy</button>
+      </div>
+      <p class="text-xs text-slate-500">&copy; 2026 Food Service Flow. Local-First Kitchen Operations.</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL 1: 3-MINUTE DEMO VIDEO MODAL
+       ======================================================================== -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="glass-card rounded-3xl max-w-3xl w-full p-6 sm:p-8 relative shadow-2xl border-slate-700">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="video-modal-title" class="text-lg sm:text-xl font-bold text-white">Food Service Flow &mdash; 3-Minute Demo</h3>
+        <button type="button" onclick="closeVideoModal()" aria-label="Close video modal" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="aspect-video rounded-2xl bg-slate-950 border border-slate-800 flex flex-col items-center justify-center p-6 text-center">
+        <span class="px-3 py-1 rounded-full bg-orange-500/15 text-orange-400 text-xs font-bold uppercase tracking-wider mb-3">Coming Soon</span>
+        <p class="text-white font-bold text-lg">Stitched Master Workflow Video</p>
+        <p class="text-slate-400 text-sm max-w-md mt-2">
+          We are finalizing the multi-clip stitch covering Opening Timelines, sub-2s Offline Receipt OCR, Zero-Fee Cash POS, KDS, and 5-Cart Fleet Sync. Check back shortly!
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: PRIVACY POLICY MODAL
+       ======================================================================== -->
+  <div id="privacy-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+    <div class="glass-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl border-slate-700 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="privacy-modal-title" class="text-xl font-bold text-white">Zero-Server Privacy Policy</h3>
+        <button type="button" onclick="closePrivacyModal()" aria-label="Close privacy policy modal" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
+        <p class="text-emerald-400 font-semibold">We do not maintain any servers to collect, store, or analyze your data.</p>
+        <p><strong>1. Local-Only Storage:</strong> All operational data—including shift timelines, checklists, HACCP logs, inventory levels, recipes, vendor receipts, Cash POS records, and financial summaries—is stored strictly on your device inside a local SQLite database.</p>
+        <p><strong>2. On-Device Receipt OCR:</strong> Receipt scanning and parsing run 100% locally on your device using native on-device vision frameworks. No receipt images or vendor prices are uploaded to external cloud servers.</p>
+        <p><strong>3. Optional Square POS Integration:</strong> If you choose to connect Square POS, OAuth tokens are stored securely in your device's native Keychain and communicate directly between your device and Square's official API.</p>
+        <p><strong>4. User-Controlled Exports:</strong> Data only leaves your device when you explicitly initiate an export (CSV, JSON, PDF, or SQLite backup) through the native OS Share Sheet.</p>
+      </div>
+      <div class="mt-6 text-right">
+        <button type="button" onclick="closePrivacyModal()" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold">
+          Got It
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       INTERACTIVE JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ----------------------------------------------------------------------
+         1. Mobile Navigation Toggle
+         ---------------------------------------------------------------------- */
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         2. Knight Rider Probe Pause/Play Toggle (Accessibility)
+         ---------------------------------------------------------------------- */
+      const probeContainer = document.getElementById('knight-rider-probe');
+      const probeToggleBtn = document.getElementById('probe-toggle-btn');
+      const pauseIcon = document.getElementById('probe-pause-icon');
+      const playIcon = document.getElementById('probe-play-icon');
+      if (probeToggleBtn && probeContainer) {
+        probeToggleBtn.addEventListener('click', () => {
+          const paused = probeContainer.classList.toggle('probe-paused');
+          pauseIcon.classList.toggle('hidden', paused);
+          playIcon.classList.toggle('hidden', !paused);
+          probeToggleBtn.setAttribute('aria-label', paused ? 'Play scanning animation' : 'Pause scanning animation');
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         3. Interactive Hero iPhone Timeline (Collapsible Chevrons + Live Tasks)
+         ---------------------------------------------------------------------- */
+      const timelineData = [
+        {
+          id: 'opening',
+          title: 'Opening',
+          accent: 'border-l-blue-500',
+          badgeColor: 'text-blue-400',
+          expanded: true,
+          tasks: [
+            { text: 'Verify cooler temp (38°F)', done: true, time: '07:15 AM' },
+            { text: 'Count opening cash float ($200)', done: true, time: '07:22 AM' }
+          ]
+        },
+        {
+          id: 'prep',
+          title: 'Prep',
+          accent: 'border-l-orange-500',
+          badgeColor: 'text-orange-400',
+          expanded: true,
+          tasks: [
+            { text: 'Scan Sysco produce receipt (OCR)', done: true, time: '08:04 AM' },
+            { text: 'Scale salsa verde batch (3x)', done: false, time: '' }
+          ]
+        },
+        {
+          id: 'peak',
+          title: 'Peak Service',
+          accent: 'border-l-red-500',
+          badgeColor: 'text-red-400',
+          expanded: false,
+          tasks: [
+            { text: 'Mid-shift hot-hold check (148°F)', done: true, time: '12:30 PM' },
+            { text: 'Restock napkins & to-go boxes', done: false, time: '' }
+          ]
+        },
+        {
+          id: 'closing',
+          title: 'Closing',
+          accent: 'border-l-teal-500',
+          badgeColor: 'text-teal-400',
+          expanded: false,
+          tasks: [
+            { text: 'Reconcile Cash POS drawer', done: false, time: '' },
+            { text: 'Log waste & 86’d inventory', done: false, time: '' }
+          ]
+        },
+        {
+          id: 'breakdown',
+          title: 'Breakdown',
+          accent: 'border-l-purple-500',
+          badgeColor: 'text-purple-400',
+          expanded: false,
+          tasks: [
+            { text: 'Sanitize flat-top & prep surfaces', done: false, time: '' },
+            { text: 'Export cart SQLite snapshot', done: false, time: '' }
+          ]
+        }
+      ];
+
+      const timelineEl = document.getElementById('interactive-timeline');
+      const progressBadge = document.getElementById('phone-progress-badge');
+      const completedCountEl = document.getElementById('phone-completed-count');
+
+      function getCurrentTimeStr() {
+        const now = new Date();
+        return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function renderTimeline() {
+        if (!timelineEl) return;
+        let totalTasks = 0;
+        let doneTasks = 0;
+
+        timelineEl.innerHTML = timelineData.map((phase, pIdx) => {
+          const phaseDone = phase.tasks.filter(t => t.done).length;
+          totalTasks += phase.tasks.length;
+          doneTasks += phaseDone;
+
+          const tasksHtml = phase.expanded ? `
+            <div class="mt-2 pt-2 border-t border-slate-700/60 space-y-1.5">
+              ${phase.tasks.map((task, tIdx) => `
+                <button type="button" onclick="toggleTimelineTask(${pIdx}, ${tIdx})" class="w-full flex items-center justify-between gap-2 text-left px-2 py-1.5 rounded-lg hover:bg-slate-800/80 transition-colors">
+                  <span class="flex items-center gap-2 text-xs ${task.done ? 'line-through text-slate-500' : 'text-slate-200'}">
+                    <span class="w-4 h-4 rounded flex items-center justify-center border ${task.done ? 'bg-emerald-500 border-emerald-500 text-slate-950' : 'border-slate-500'}">
+                      ${task.done ? '&#10003;' : ''}
+                    </span>
+                    ${task.text}
+                  </span>
+                  <span class="text-[10px] font-mono text-slate-400 shrink-0">${task.done ? task.time : 'Tap'}</span>
+                </button>
+              `).join('')}
+            </div>
+          ` : '';
+
+          return `
+            <div class="rounded-xl bg-slate-800/85 border border-slate-700/60 border-l-4 ${phase.accent} p-2.5">
+              <button type="button" onclick="toggleTimelinePhase(${pIdx})" class="w-full flex items-center justify-between text-left">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-white">${phase.title}</span>
+                  <span class="text-[10px] font-semibold ${phase.badgeColor}">${phaseDone}/${phase.tasks.length}</span>
+                </div>
+                <svg class="w-4 h-4 text-slate-400 transition-transform ${phase.expanded ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              ${tasksHtml}
+            </div>
+          `;
+        }).join('');
+
+        const pct = Math.round((doneTasks / totalTasks) * 100);
+        if (progressBadge) progressBadge.textContent = `${pct}%`;
+        if (completedCountEl) completedCountEl.textContent = `${doneTasks}/${totalTasks} done`;
+      }
+
+      window.toggleTimelinePhase = (pIdx) => {
+        timelineData[pIdx].expanded = !timelineData[pIdx].expanded;
+        renderTimeline();
+      };
+
+      window.toggleTimelineTask = (pIdx, tIdx) => {
+        const task = timelineData[pIdx].tasks[tIdx];
+        task.done = !task.done;
+        task.time = task.done ? getCurrentTimeStr() : '';
+        renderTimeline();
+      };
+
+      renderTimeline();
+
+      /* ----------------------------------------------------------------------
+         4. Concept Marquee Ticker (25+ Concepts)
+         ---------------------------------------------------------------------- */
+      const concepts = [
+        'Food Trucks', 'Pop-Up Tents', 'Catering Crews', 'Hot Dog Carts', 'Mexican Street Tacos',
+        'Burgers & Fries', 'Coffee & Espresso Bars', 'Artisan Bakeries', 'Korean Fried Chicken',
+        'Cuban Sandwiches', 'Shawarma & Gyros', 'Gelato & Ice Cream', 'Boba Tea Shops',
+        'Smoothie Bars', 'Bacon Egg & Cheese', 'Loaded Fries', 'Steak Frites', 'Pretzel Vendors',
+        'Pierogi Stands', 'BBQ & Churrasco', 'Wood-Fired Pizza', 'Açaí Bowls', 'Empanada Carts',
+        'Waffle & Crepe Stands', 'Ramen Pop-Ups', 'Juice & Cold Press'
+      ];
+
+      const marqueeTrack = document.getElementById('concept-marquee-track');
+      if (marqueeTrack) {
+        const pillsHtml = concepts.map(c => `
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-xs sm:text-sm font-medium text-slate-200 whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+            ${c}
+          </span>
+        `).join('');
+        // Duplicate for seamless infinite loop
+        marqueeTrack.innerHTML = pillsHtml + pillsHtml;
+      }
+
+      /* ----------------------------------------------------------------------
+         5. Core Feature Deep-Dives (6 Interactive Tabs)
+         ---------------------------------------------------------------------- */
+      const featureModules = [
+        {
+          id: 'timelines',
+          label: '1. Shift Timelines',
+          badge: 'Your Digital Trainer',
+          title: 'Guided Shift Timelines & HACCP Logs',
+          desc: 'Move through Opening, Prep, Peak Service, Closing, and Breakdown with collapsible chevron phases, automatic timestamps, role-filtered views, and instant out-of-range temperature alerts (>41°F).',
+          bullets: [
+            'Collapsible chevron phases keep staff focused on the current hour',
+            'Conditional HACCP triggers flag cooler/hot-hold violations immediately',
+            'Unfinished tasks & notes roll cleanly into the next shift handoff'
+          ],
+          previewTitle: 'Active Shift Handoff & HACCP',
+          previewHtml: `
+            <div class="space-y-3 text-xs">
+              <div class="p-3 rounded-xl bg-slate-900 border-l-4 border-blue-500 flex justify-between items-center">
+                <div><p class="font-bold text-white">Walk-In Cooler Check</p><p class="text-slate-400">Logged 07:15 AM &middot; Prep Role</p></div>
+                <span class="px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-bold">38°F OK</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900 border-l-4 border-red-500 flex justify-between items-center">
+                <div><p class="font-bold text-white">Line Reach-In Alert</p><p class="text-slate-400">Threshold &gt; 41°F Triggered</p></div>
+                <span class="px-2 py-1 rounded-lg bg-red-500/15 text-red-400 font-bold">44°F FLAG</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900 border-l-4 border-purple-500">
+                <p class="font-bold text-white">Shift Handoff Note</p>
+                <p class="text-slate-400 mt-1">"2 trays brioche buns left—pull 3 more from freezer at 4 PM."</p>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 'ocr',
+          label: '2. Receipt OCR',
+          badge: 'Sub-2s On-Device Vision',
+          title: 'Offline Receipt OCR & Intelligent Calculation Triggering',
+          desc: 'Snap any paper or digital vendor receipt completely offline. Items parse in under 2 seconds, truncated vendor codes are decoded and learned locally, and inventory plus recipe costs update automatically.',
+          bullets: [
+            '100% on-device parsing—zero cloud servers or upload delays',
+            'Learns vendor abbreviations locally so repeat scans auto-classify',
+            'Enter Once, Feed Everywhere: instantly recalculates plate costs & margins'
+          ],
+          previewTitle: 'Local Receipt Scan (1.4s)',
+          previewHtml: `
+            <div class="space-y-3 text-xs font-mono">
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 flex justify-between items-center">
+                <div><p class="text-slate-400">RAW: CHKN BRST B/S 40LB</p><p class="text-white font-sans font-bold mt-0.5">Chicken Breast (40 lb Case)</p></div>
+                <span class="text-emerald-400 font-bold">$112.00</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-orange-500/40 flex justify-between items-center">
+                <div><p class="text-slate-400">RAW: AVOCADO HASS 48CT</p><p class="text-white font-sans font-bold mt-0.5">Hass Avocados (48 ct)</p></div>
+                <span class="text-orange-400 font-bold">+14% SPIKE</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-sans text-center font-semibold">
+                &#10003; Inventory Updated &rarr; 6 Menu Items Recalculated
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 'costing',
+          label: '3. Menu & Costing',
+          badge: 'Live Margin Protection',
+          title: 'Menu Builder, Sub-Recipes & Dynamic Scaling',
+          desc: 'Build recipes and sub-recipes with exact yield and trim/waste percentages. Scale any prep sheet from 1x to 5x+ for catering in one tap, and get instant alerts when ingredient spikes erode your target food-cost %.',
+          bullets: [
+            'Supports nested sub-recipes (sauces, marinades, spice blends)',
+            'Dynamic 1x to 5x+ batch scaling for weekend rushes & catering',
+            'Color-coded food-cost % badges highlight margin erosion immediately'
+          ],
+          previewTitle: 'Live Plate Cost Roll-Up',
+          previewHtml: `
+            <div class="space-y-3 text-xs">
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 flex justify-between items-center">
+                <div><p class="font-bold text-white">Signature Birria Tacos (3pc)</p><p class="text-slate-400">Menu Price: $14.50 &middot; Cost: $3.62</p></div>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-bold">25.0% FC</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-orange-500/40 flex justify-between items-center">
+                <div><p class="font-bold text-white">Guacamole &amp; Chips</p><p class="text-slate-400">Menu Price: $8.00 &middot; Cost: $2.96</p></div>
+                <span class="px-2.5 py-1 rounded-lg bg-orange-500/15 text-orange-400 font-bold">37.0% ALERT</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-700">
+                <span class="text-slate-300 font-semibold">Batch Prep Scaler:</span>
+                <div class="flex gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400">1x</span>
+                  <span class="px-2 py-0.5 rounded bg-orange-500 text-white font-bold">3x</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400">5x</span>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 'pos',
+          label: '4. Cash POS & Square',
+          badge: '0% Cash Transaction Fees',
+          title: 'Zero-Fee Cash POS & Offline-Resilient Square Sync',
+          desc: 'Ring up cash orders natively with 0% transaction fees, quick-bill change math, opening float tracking, and end-of-shift over/short reconciliation. Connect Square for card sales with secure Keychain storage.',
+          bullets: [
+            'Built-in Cash POS with one-tap $5/$10/$20 quick-bill change math',
+            'Automated opening float & end-of-shift drawer reconciliation',
+            'Offline-resilient Square POS sync depletes theoretical inventory'
+          ],
+          previewTitle: 'Cash POS & Drawer Summary',
+          previewHtml: `
+            <div class="space-y-3 text-xs">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="p-3 rounded-xl bg-slate-900 border border-emerald-500/30">
+                  <p class="text-slate-400">Cash Sales (0% Fee)</p>
+                  <p class="text-lg font-extrabold text-emerald-400 mt-0.5">$842.50</p>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-900 border border-blue-500/30">
+                  <p class="text-slate-400">Square Card Sync</p>
+                  <p class="text-lg font-extrabold text-blue-400 mt-0.5">$1,290.00</p>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 flex justify-between items-center">
+                <span class="text-slate-300">Expected Drawer ($200 Float)</span>
+                <span class="font-mono font-bold text-white">$1,042.50</span>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 'kds',
+          label: '5. Integrated KDS',
+          badge: 'Unified Kitchen Queue',
+          title: 'Integrated Kitchen Display System (KDS)',
+          desc: 'Unify Cash POS and Square card orders in one live kitchen queue. Route items by station (Grill, Fry, Expo), highlight allergens and modifiers, track all-day prep counts, and run on repurposed budget tablets.',
+          bullets: [
+            'Color-coded aging timers (Green &rarr; Amber &rarr; Red) keep ticket times tight',
+            'Station routing filters tickets for Grill, Fry, Cold Prep, or Expo',
+            'All-day prep count sidebar updates live as tickets bump'
+          ],
+          previewTitle: 'Live KDS Ticket Board',
+          previewHtml: `
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-slate-900 border-t-4 border-emerald-500">
+                <div class="flex justify-between font-bold text-white mb-1.5"><span>#104 &middot; GRILL</span><span class="text-emerald-400">1:42</span></div>
+                <p class="text-slate-300">2x Smash Burger</p>
+                <p class="text-orange-400 text-[11px] font-semibold">NO ONION &middot; GLUTEN FREE</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900 border-t-4 border-orange-500">
+                <div class="flex justify-between font-bold text-white mb-1.5"><span>#103 &middot; FRY</span><span class="text-orange-400">6:18</span></div>
+                <p class="text-slate-300">1x Loaded Fries</p>
+                <p class="text-slate-400 text-[11px]">Extra Jalapeño</p>
+              </div>
+            </div>
+          `
+        },
+        {
+          id: 'fleet',
+          label: '6. Multi-Cart Fleet',
+          badge: '1 Owner, 5+ Carts',
+          title: 'Multi-Cart Fleet & SQLite Import/Export',
+          desc: 'Manage multiple carts or trucks under one owner setup. Operators export their cart’s SQLite snapshot via Share Sheet or AirDrop; the owner imports with preflight checksum validation, strict per-cart isolation, and one-tap fleet roll-ups.',
+          bullets: [
+            'Preflight schema & checksum validation prevents corrupt imports',
+            'Strict per-cart isolation—inspect any unit without mixing records',
+            'One-tap fleet-wide financial & inventory roll-ups across all carts'
+          ],
+          previewTitle: 'Owner Fleet Roll-Up (5 Carts)',
+          previewHtml: `
+            <div class="space-y-2.5 text-xs">
+              <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 flex justify-between items-center">
+                <span class="font-bold text-white">Cart #1 &middot; Downtown Plaza</span>
+                <span class="text-emerald-400 font-mono font-bold">$1,420 &middot; Synced</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 flex justify-between items-center">
+                <span class="font-bold text-white">Cart #2 &middot; Riverfront Park</span>
+                <span class="text-emerald-400 font-mono font-bold">$1,185 &middot; Synced</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-orange-500/15 border border-orange-500/30 flex justify-between items-center">
+                <span class="font-bold text-orange-300">Fleet Total (5 Units)</span>
+                <span class="text-white font-mono font-bold">$6,340.00</span>
+              </div>
+            </div>
+          `
+        }
+      ];
+
+      const tabsContainer = document.getElementById('feature-tabs');
+      const panelContainer = document.getElementById('feature-panel');
+      let activeTabIdx = 0;
+
+      function renderFeatureTabs() {
+        if (!tabsContainer || !panelContainer) return;
+        tabsContainer.innerHTML = featureModules.map((mod, idx) => `
+          <button type="button" role="tab" aria-selected="${idx === activeTabIdx}" onclick="selectFeatureTab(${idx})"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+              idx === activeTabIdx
+                ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/25'
+                : 'glass-card text-slate-300 hover:text-white hover:bg-slate-800'
+            }">
+            ${mod.label}
+          </button>
+        `).join('');
+
+        const active = featureModules[activeTabIdx];
+        panelContainer.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-orange-500/15 text-orange-400 text-xs font-bold uppercase tracking-wider">${active.badge}</span>
+              <h3 class="text-2xl sm:text-3xl font-bold text-white">${active.title}</h3>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">${active.desc}</p>
+              <ul class="space-y-2.5 pt-2 text-sm text-slate-200">
+                ${active.bullets.map(b => `<li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">&#10003;</span><span>${b}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div class="lg:col-span-6">
+              <div class="rounded-2xl p-5 bg-slate-950/90 border border-slate-700/80 shadow-xl">
+                <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-800">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-400">${active.previewTitle}</span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                </div>
+                ${active.previewHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      window.selectFeatureTab = (idx) => {
+        activeTabIdx = idx;
+        renderFeatureTabs();
+      };
+
+      renderFeatureTabs();
+
+      /* ----------------------------------------------------------------------
+         6. Interactive 3-Year ROI Calculator
+         ---------------------------------------------------------------------- */
+      const locSlider = document.getElementById('roi-locations');
+      const termSlider = document.getElementById('roi-terminals');
+      const locVal = document.getElementById('roi-locations-val');
+      const termVal = document.getElementById('roi-terminals-val');
+      const saasTotalEl = document.getElementById('roi-saas-total');
+      const saasBreakEl = document.getElementById('roi-saas-breakdown');
+      const fsfTotalEl = document.getElementById('roi-fsf-total');
+      const fsfBreakEl = document.getElementById('roi-fsf-breakdown');
+      const savingsEl = document.getElementById('roi-savings-total');
+
+      function updateROI() {
+        if (!locSlider || !termSlider) return;
+        const locs = parseInt(locSlider.value, 10);
+        const terms = parseInt(termSlider.value, 10);
+
+        locVal.textContent = locs;
+        termVal.textContent = terms;
+
+        // Baseline: $60/mo per terminal ($120/mo for 2 terminals) * 36 months + $750 proprietary hardware per terminal
+        const saasSoftware = locs * terms * 60 * 36;
+        const saasHardware = locs * terms * 750;
+        const saasTotal = saasSoftware + saasHardware;
+
+        // Food Service Flow: $400 one-time per location + $150 budget tablet per terminal
+        const fsfSoftware = locs * 400;
+        const fsfHardware = locs * terms * 150;
+        const fsfTotal = fsfSoftware + fsfHardware;
+
+        const netSavings = saasTotal - fsfTotal;
+
+        saasTotalEl.textContent = `$${saasTotal.toLocaleString()}`;
+        saasBreakEl.textContent = `$${saasSoftware.toLocaleString()} software rent + $${saasHardware.toLocaleString()} hardware`;
+        fsfTotalEl.textContent = `$${fsfTotal.toLocaleString()}`;
+        fsfBreakEl.textContent = `$${fsfSoftware.toLocaleString()} one-time + $${fsfHardware.toLocaleString()} budget tablets`;
+        savingsEl.textContent = `$${netSavings.toLocaleString()}`;
+      }
+
+      if (locSlider && termSlider) {
+        locSlider.addEventListener('input', updateROI);
+        termSlider.addEventListener('input', updateROI);
+        updateROI();
+      }
+
+      /* ----------------------------------------------------------------------
+         7. Video Demo Chapter Preview Switcher
+         ---------------------------------------------------------------------- */
+      const videoChapters = [
+        { title: '0:00 — Opening Timeline & HACCP Checks', desc: 'See how collapsible chevron phases guide opening setup, cooler temperature logging, and cash float verification.' },
+        { title: '0:45 — Sub-2s Offline Receipt OCR', desc: 'Watch a paper vendor receipt get snapped offline, decoded into inventory, and immediately recalculate plate costs.' },
+        { title: '1:25 — Zero-Fee Cash POS & Drawer Math', desc: 'Ring up cash orders with quick-bill change buttons and reconcile your end-of-shift drawer with 0% transaction fees.' },
+        { title: '2:05 — Integrated KDS Ticket Board', desc: 'See Cash POS and Square tickets land in one live kitchen queue with station routing and color-coded aging timers.' },
+        { title: '2:35 — 5-Cart Fleet SQLite Roll-Up', desc: 'Watch an operator export a cart SQLite bundle via AirDrop and the owner import it into a unified fleet dashboard.' }
+      ];
+
+      window.selectVideoChapter = (idx) => {
+        const titleEl = document.getElementById('video-chapter-title');
+        const descEl = document.getElementById('video-chapter-desc');
+        if (titleEl && descEl) {
+          titleEl.textContent = videoChapters[idx].title;
+          descEl.textContent = videoChapters[idx].desc;
+        }
+        document.querySelectorAll('.video-chap-btn').forEach((btn, bIdx) => {
+          if (bIdx === idx) {
+            btn.className = 'video-chap-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-orange-500 text-white transition-colors';
+          } else {
+            btn.className = 'video-chap-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition-colors';
+          }
+        });
+      };
+
+      /* ----------------------------------------------------------------------
+         8. Interactive FAQ Accordion (6 Questions)
+         ---------------------------------------------------------------------- */
+      const faqItems = [
+        {
+          q: 'Does Food Service Flow really work in Airplane Mode with zero Wi-Fi?',
+          a: 'Yes. Every core workflow—shift timelines, checklists, HACCP logs, on-device receipt OCR, menu costing, and Cash POS—runs 100% locally on your device’s SQLite database. You never need an internet connection to run a full shift.'
+        },
+        {
+          q: 'What does "Zero-Server Privacy" actually mean?',
+          a: 'We do not maintain any cloud servers to collect, store, or monetize your operational data. Your recipes, vendor prices, sales, and margins stay strictly on your device. No mandatory accounts, no telemetry.'
+        },
+        {
+          q: 'How does Zero-Fee Cash POS work alongside Square POS?',
+          a: 'Cash orders are rung up natively inside Food Service Flow with 0% transaction fees, quick-bill change math, and drawer reconciliation. For card sales, you can connect Square POS via secure on-device OAuth so card orders sync and deplete inventory automatically.'
+        },
+        {
+          q: 'How does 5-Cart Fleet Management work without a cloud server?',
+          a: 'Each cart operator exports their cart’s SQLite snapshot via the native iOS Share Sheet or AirDrop at the end of a shift. The owner imports those files with automatic preflight checksum validation, keeping every cart isolated while enabling one-tap fleet-wide financial roll-ups.'
+        },
+        {
+          q: 'Will it run smoothly on older iPhones or budget tablets?',
+          a: 'Yes. The core engine is engineered to stay under 20MB with zero bloated web wrappers. It runs fast and cool on older iPhones and repurposed consumer tablets—saving you from buying $1,500+ proprietary POS hardware.'
+        },
+        {
+          q: 'When is the Multi-Format Export Engine (QuickBooks & Tax Prep) coming?',
+          a: 'Phase 1 launches with one-tap Share-Sheet exports (CSV, JSON, PDF, SQLite). The dedicated Phase 7 Export Engine—adding printable menus, station prep sheets, QuickBooks bundles, and universal CPA tax-prep ledgers—will ship as a free additive update for license holders.'
+        }
+      ];
+
+      const faqContainer = document.getElementById('faq-accordion');
+      if (faqContainer) {
+        faqContainer.innerHTML = faqItems.map((item, idx) => `
+          <div class="glass-card rounded-2xl overflow-hidden">
+            <button type="button" onclick="toggleFaq(${idx})" aria-expanded="false" id="faq-btn-${idx}" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-800/60 transition-colors">
+              <span class="font-semibold text-slate-100 text-sm sm:text-base">${item.q}</span>
+              <svg id="faq-icon-${idx}" class="w-5 h-5 text-orange-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="faq-body-${idx}" class="hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-slate-700/50 pt-3">
+              ${item.a}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      window.toggleFaq = (idx) => {
+        const body = document.getElementById(`faq-body-${idx}`);
+        const icon = document.getElementById(`faq-icon-${idx}`);
+        const btn = document.getElementById(`faq-btn-${idx}`);
+        if (!body || !icon || !btn) return;
+        const isHidden = body.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180', !isHidden);
+        btn.setAttribute('aria-expanded', String(!isHidden));
+      };
+
+      /* ----------------------------------------------------------------------
+         9. Modals (Video Demo & Privacy Policy)
+         ---------------------------------------------------------------------- */
+      const videoModal = document.getElementById('video-modal');
+      const privacyModal = document.getElementById('privacy-modal');
+
+      window.openVideoModal = () => {
+        videoModal.classList.remove('hidden');
+        videoModal.classList.add('flex');
+      };
+      window.closeVideoModal = () => {
+        videoModal.classList.add('hidden');
+        videoModal.classList.remove('flex');
+      };
+      window.openPrivacyModal = () => {
+        privacyModal.classList.remove('hidden');
+        privacyModal.classList.add('flex');
+      };
+      window.closePrivacyModal = () => {
+        privacyModal.classList.add('hidden');
+        privacyModal.classList.remove('flex');
+      };
+
+      // Close modals on backdrop click or Escape key
+      [videoModal, privacyModal].forEach(modal => {
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+              modal.classList.add('hidden');
+              modal.classList.remove('flex');
+            }
+          });
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          window.closeVideoModal();
+          window.closePrivacyModal();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         10. Smooth Scroll Reveal via IntersectionObserver
+         ---------------------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => observer.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('visible'));
+      }
+    });
+  </script>
 </body>
 </html>
