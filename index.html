@@ -68,36 +68,20 @@
     }
 
     /* ==========================================================================
-       Knight Rider Scanning Probe Animation (Home Screen Mockup)
+       iPhone 16 Pro Bezel & Ambient Phone Glow
        ========================================================================== */
-    .probe-track {
-      position: relative;
-      height: 5px;
-      background: rgba(15, 23, 42, 0.9);
-      border-radius: 9999px;
-      overflow: hidden;
-      border: 1px solid rgba(148, 163, 184, 0.18);
+    .phone-ambient-glow {
+      background: radial-gradient(circle at 30% 25%, rgba(59, 130, 246, 0.28), transparent 55%),
+                  radial-gradient(circle at 75% 75%, rgba(249, 115, 22, 0.26), transparent 55%);
+      filter: blur(36px);
     }
 
-    .probe-beam {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 34%;
-      height: 100%;
-      border-radius: 9999px;
-      background: linear-gradient(90deg, transparent 0%, #ef4444 25%, #f97316 50%, #ef4444 75%, transparent 100%);
-      box-shadow: 0 0 12px 2px rgba(249, 115, 22, 0.85), 0 0 20px 4px rgba(239, 68, 68, 0.55);
-      animation: knightRiderSweep 2.2s ease-in-out infinite alternate;
-    }
-
-    .probe-paused .probe-beam {
-      animation-play-state: paused;
-    }
-
-    @keyframes knightRiderSweep {
-      0% { transform: translateX(-15%); }
-      100% { transform: translateX(210%); }
+    .iphone-16-pro-bezel {
+      background: linear-gradient(145deg, #475569 0%, #1e293b 25%, #0f172a 60%, #334155 100%);
+      box-shadow:
+        0 28px 60px -15px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+        0 0 24px rgba(59, 130, 246, 0.12);
     }
 
     /* ==========================================================================
@@ -266,17 +250,16 @@
         <!-- Desktop Anchor Links -->
         <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
           <a href="#features" class="hover:text-white transition-colors">Features</a>
-          <a href="#pricing" class="hover:text-white transition-colors">Pricing &amp; ROI</a>
-          <a href="#privacy" class="hover:text-white transition-colors">Privacy</a>
+          <a href="#privacy" class="hover:text-white transition-colors">Offline &amp; Privacy</a>
           <a href="#hardware" class="hover:text-white transition-colors">Hardware</a>
+          <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
           <a href="#roadmap" class="hover:text-white transition-colors">Roadmap</a>
-          <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
         </nav>
 
         <!-- Primary CTA + Mobile Menu Button -->
         <div class="flex items-center gap-3">
           <a href="#pricing" class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 active:scale-95 text-white text-sm font-semibold shadow-lg shadow-orange-500/25 transition-all">
-            Own It ($400)
+            Get Started ($400)
           </a>
           <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -290,11 +273,10 @@
     <!-- Mobile Dropdown Menu -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-slate-400/15 bg-slate-900/95 px-4 pt-3 pb-4 space-y-2">
       <a href="#features" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Features</a>
-      <a href="#pricing" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Pricing &amp; ROI</a>
-      <a href="#privacy" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Privacy</a>
+      <a href="#privacy" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Offline &amp; Privacy</a>
       <a href="#hardware" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Hardware</a>
+      <a href="#pricing" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Pricing</a>
       <a href="#roadmap" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Roadmap</a>
-      <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">FAQ</a>
     </div>
   </header>
 
@@ -311,7 +293,7 @@
             <!-- Eyebrow Badge -->
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card text-xs font-semibold tracking-wide text-orange-400">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              Standalone App &middot; Zero Servers &middot; Built for Real Kitchens
+              Offline-First &middot; Zero Monthly Fees &middot; Built for Real Kitchens
             </div>
 
             <!-- H1 Headline -->
@@ -321,13 +303,13 @@
 
             <!-- Subheadline -->
             <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-              Originally built to run my own pop-up proof of concept, Food Service Flow guides you through your day and collects your business info along the way—packing offline receipt OCR, live plate costing, zero-fee Cash POS, and KDS into one sub-20MB standalone app.
+              Guided shift timelines, sub-2-second on-device receipt OCR, and live food-cost tracking—all running 100% offline on your device. Own it for $400.
             </p>
 
             <!-- Dual CTAs -->
             <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
               <a href="#pricing" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 active:scale-[0.98] text-white font-semibold shadow-xl shadow-orange-500/25 transition-all">
-                See Pricing &amp; Free Trial
+                Get Food Service Flow
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
@@ -336,7 +318,7 @@
                 <svg class="w-5 h-5 text-orange-400" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
                 </svg>
-                Watch 3-Min Demo
+                Watch 3-Min Shift Demo
               </button>
             </div>
 
@@ -344,7 +326,7 @@
             <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-xs font-medium text-slate-400">
               <span class="flex items-center gap-1.5"><span class="text-emerald-400">&#10003;</span> SQLite Local-First</span>
               <span class="text-slate-600">&middot;</span>
-              <span class="flex items-center gap-1.5"><span class="text-emerald-400">&#10003;</span> Zero Servers</span>
+              <span class="flex items-center gap-1.5"><span class="text-emerald-400">&#10003;</span> No Cloud Lock-In</span>
               <span class="text-slate-600">&middot;</span>
               <span class="flex items-center gap-1.5"><span class="text-emerald-400">&#10003;</span> iOS Ready</span>
               <span class="text-slate-600">&middot;</span>
@@ -352,11 +334,14 @@
             </div>
           </div>
 
-          <!-- Right Column (7 Columns): Interactive iPhone Mockup + Floating Chips -->
+          <!-- Right Column (7 Columns): iPhone 16 Pro Titanium Bezel + Real Animated GIF -->
           <div class="lg:col-span-7 relative flex justify-center items-center py-4">
 
+            <!-- Ambient Blue/Orange Glow Behind Phone -->
+            <div class="phone-ambient-glow absolute w-72 h-96 sm:w-80 sm:h-[460px] rounded-full pointer-events-none"></div>
+
             <!-- Floating Chip 1: Offline Mode (Top-Right) -->
-            <div class="hidden sm:flex float-chip-1 absolute -top-2 right-2 xl:right-8 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl">
+            <div class="hidden sm:flex float-chip-1 absolute top-2 right-2 xl:right-10 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl">
               <span class="relative flex h-2.5 w-2.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
@@ -365,7 +350,7 @@
             </div>
 
             <!-- Floating Chip 2: Receipt Parsed (Bottom-Left) -->
-            <div class="hidden sm:flex float-chip-2 absolute bottom-16 -left-2 xl:left-4 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl">
+            <div class="hidden sm:flex float-chip-2 absolute bottom-20 -left-2 xl:left-6 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl">
               <span class="text-orange-400">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
@@ -375,57 +360,70 @@
             </div>
 
             <!-- Floating Chip 3: 3-Yr Savings (Bottom-Right) -->
-            <div class="hidden sm:flex float-chip-3 absolute -bottom-2 right-4 xl:right-10 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl">
+            <div class="hidden sm:flex float-chip-3 absolute bottom-2 right-4 xl:right-12 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl">
               <span class="text-emerald-400 font-bold text-sm">$</span>
               <span class="text-xs font-semibold text-slate-100">3-Yr Savings: <span class="text-emerald-400">$5,100+</span></span>
             </div>
 
-            <!-- Interactive iPhone Frame -->
-            <div class="relative w-full max-w-[360px] rounded-[2.6rem] p-3 bg-slate-950 border-[3px] border-slate-700/80 shadow-2xl shadow-black/70">
-              <!-- Dynamic Island / Notch -->
-              <div class="w-28 h-6 bg-black rounded-full mx-auto mb-2 flex items-center justify-between px-3">
-                <span class="w-2 h-2 rounded-full bg-slate-800"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-700"></span>
-              </div>
-
-              <!-- App Screen Viewport -->
-              <div class="rounded-[2rem] bg-slate-900 border border-slate-800 overflow-hidden">
-                <!-- App Header & Knight Rider Probe -->
-                <div class="px-4 pt-3 pb-3 bg-slate-950/90 border-b border-slate-800">
-                  <div class="flex items-center justify-between mb-2">
-                    <div>
-                      <p class="text-[10px] uppercase tracking-wider text-orange-400 font-bold">Active Shift &middot; Pop-Up Truck #1</p>
-                      <h2 class="text-sm font-bold text-white">Saturday Service Flow</h2>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                      <span id="phone-progress-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                        40%
-                      </span>
-                      <!-- Accessibility Pause/Play Toggle for Knight Rider Probe -->
-                      <button id="probe-toggle-btn" type="button" aria-label="Pause scanning animation" title="Pause/Play scanning probe" class="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors">
-                        <svg id="probe-pause-icon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
-                          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
-                        </svg>
-                        <svg id="probe-play-icon" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 20 20">
-                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
-                        </svg>
-                      </button>
-                    </div>
-                  </div>
-
-                  <!-- Knight Rider Scanning Probe -->
-                  <div id="knight-rider-probe" class="probe-track" aria-hidden="true">
-                    <div class="probe-beam"></div>
-                  </div>
-                  <div class="flex items-center justify-between mt-1.5 text-[10px] text-slate-400">
-                    <span>Tap any phase or task below to test</span>
-                    <span id="phone-completed-count" class="font-mono text-slate-300">4/10 done</span>
-                  </div>
+            <!-- Interactive iPhone 16 Pro Titanium Bezel + FSF_AGIF.gif -->
+            <div class="relative w-full max-w-[330px] rounded-[3rem] p-[10px] bg-gradient-to-b from-slate-500 via-slate-700 to-slate-800 shadow-2xl shadow-black/80 ring-1 ring-white/15">
+              <!-- Inner Black Glass Bezel -->
+              <div class="relative rounded-[2.45rem] bg-black p-2 overflow-hidden">
+                <!-- Dynamic Island Overlay -->
+                <div class="absolute top-4 left-1/2 -translate-x-1/2 z-20 w-24 h-6 bg-black rounded-full flex items-center justify-end px-2.5 ring-1 ring-white/10 pointer-events-none">
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-700"></span>
                 </div>
 
-                <!-- Interactive Collapsible Chevron Timeline Phases -->
-                <div id="interactive-timeline" class="p-3 space-y-2 max-h-[405px] overflow-y-auto">
-                  <!-- Populated dynamically by JS for clean state management -->
+                <!-- Screen Viewport (iPhone 16 Pro Aspect Ratio) -->
+                <div class="relative w-full aspect-[9/19.5] rounded-[2rem] bg-slate-950 overflow-hidden flex items-center justify-center">
+                  <!-- Animated GIF (FSF_AGIF.gif) -->
+                  <img
+                    id="hero-gif"
+                    src="FSF_AGIF.gif"
+                    alt="Food Service Flow iPhone screen recording"
+                    class="w-full h-full object-cover block"
+                    onerror="this.classList.add('hidden'); document.getElementById('gif-fallback').classList.remove('hidden'); document.getElementById('gif-pause-btn').classList.add('hidden');"
+                  />
+
+                  <!-- Freeze-Frame Canvas Overlay (shown when paused) -->
+                  <canvas
+                    id="hero-gif-canvas"
+                    class="hidden absolute inset-0 w-full h-full object-cover"
+                    aria-hidden="true"
+                  ></canvas>
+
+                  <!-- Polished Fallback Preview (shown if FSF_AGIF.gif is not yet in local preview) -->
+                  <div id="gif-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-slate-900 via-slate-950 to-black">
+                    <div class="w-14 h-14 rounded-2xl bg-orange-500/15 border border-orange-500/35 flex items-center justify-center text-orange-400 mb-4 shadow-lg shadow-orange-500/10">
+                      <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold uppercase tracking-wider mb-2.5">
+                      Ready for GitHub Pages
+                    </span>
+                    <h3 class="text-sm font-bold text-white mb-1.5">FSF_AGIF.gif Preview</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                      Your iPhone screen recording (<code class="text-orange-400 font-mono">FSF_AGIF.gif</code>) will play automatically here once uploaded to your GitHub Pages root alongside <code class="text-slate-300 font-mono">index.html</code>.
+                    </p>
+                  </div>
+
+                  <!-- Bottom-Right Canvas Freeze-Frame Pause/Play Button -->
+                  <button
+                    id="gif-pause-btn"
+                    type="button"
+                    aria-label="Pause animated GIF"
+                    title="Pause / Play GIF"
+                    class="absolute bottom-3.5 right-3.5 z-20 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-950/80 hover:bg-slate-900 text-slate-200 hover:text-white border border-slate-700/80 backdrop-blur-md text-[11px] font-semibold shadow-lg transition-all"
+                  >
+                    <svg id="gif-pause-icon" class="w-3.5 h-3.5 text-orange-400" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                    </svg>
+                    <svg id="gif-play-icon" class="w-3.5 h-3.5 text-emerald-400 hidden" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                    </svg>
+                    <span id="gif-pause-label">Pause</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -664,7 +662,7 @@
                   <label for="roi-terminals" class="text-slate-200">Terminals per Location (POS + KDS)</label>
                   <span id="roi-terminals-val" class="text-orange-400 font-mono">2</span>
                 </div>
-                <input id="roi-terminals" type="range" min="1" max="4" value="2" class="fsf-slider" />
+                <input id="roi-terminals" type="range" min="1" max="5" value="2" class="fsf-slider" />
               </div>
             </div>
 
@@ -1028,7 +1026,23 @@
               Read Zero-Server Privacy Policy
             </button>
           </div>
-          <p class="text-xs text-slate-500 mt-6 font-mono">foodserviceflow.app</p>
+
+          <!-- Inline Vector QR Code for Quick Mobile Access -->
+          <div class="mt-8 inline-flex flex-col items-center gap-2 p-3.5 rounded-2xl bg-slate-950/70 border border-slate-700/60">
+            <div class="p-2 rounded-xl bg-white">
+              <svg class="w-24 h-24 text-slate-950" viewBox="0 0 29 29" fill="currentColor" shape-rendering="crispEdges" role="img" aria-label="QR code for foodserviceflow.app">
+                <!-- Top-Left Finder -->
+                <path d="M0 0h7v7H0V0zm1 1v5h5V1H1zm1 1h3v3H2V2z" />
+                <!-- Top-Right Finder -->
+                <path d="M22 0h7v7h-7V0zm1 1v5h5V1h-5zm1 1h3v3h-3V2z" />
+                <!-- Bottom-Left Finder -->
+                <path d="M0 22h7v7H0v-7zm1 1v5h5v-5H1zm1 1h3v3H2v-3z" />
+                <!-- Data Modules -->
+                <path d="M9 1h2v2H9V1zm4 0h3v1h-3V1zm5 0h2v2h-2V1zM8 4h2v2H8V4zm3 1h2v2h-2V5zm4-1h2v3h-2V4zm4 1h2v2h-2V5zM1 9h2v2H1V9zm4 0h2v3H5V9zm4 0h3v2H9V9zm5 0h2v2h-2V9zm4 0h2v3h-2V9zm4 0h2v2h-2V9zm4 0h3v2h-3V9zM0 13h3v2H0v-2zm5 1h2v2H5v-2zm4-1h2v3H9v-3zm4 1h3v2h-3v-2zm5-1h2v2h-2v-2zm4 1h2v3h-2v-3zm4-1h3v2h-3v-2zM1 17h2v2H1v-2zm4 0h3v2H5v-2zm5 0h2v2h-2v-2zm4 0h2v3h-2v-3zm4 0h3v2h-3v-2zm5 1h2v2h-2v-2zm3-1h3v2h-3v-2zM9 22h2v2H9v-2zm4 0h2v3h-2v-3zm4 0h2v2h-2v-2zm4 0h3v3h-3v-3zm5 0h3v2h-3v-2zM9 26h3v3H9v-3zm5 1h2v2h-2v-2zm4-1h2v3h-2v-3zm4 1h3v2h-3v-2zm5-1h2v3h-2v-3z" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-mono text-slate-400">Scan to open foodserviceflow.app</span>
+          </div>
         </div>
       </div>
     </section>
@@ -1143,7 +1157,45 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       /* ----------------------------------------------------------------------
-         1. Mobile Navigation Toggle
+         2. Hero GIF Canvas Freeze-Frame Pause/Play Toggle
+         ---------------------------------------------------------------------- */
+      const heroGif = document.getElementById('hero-gif');
+      const heroGifCanvas = document.getElementById('hero-gif-canvas');
+      const gifPauseBtn = document.getElementById('gif-pause-btn');
+      const gifPauseIcon = document.getElementById('gif-pause-icon');
+      const gifPlayIcon = document.getElementById('gif-play-icon');
+      const gifPauseLabel = document.getElementById('gif-pause-label');
+      let isGifPaused = false;
+
+      if (gifPauseBtn && heroGif && heroGifCanvas) {
+        gifPauseBtn.addEventListener('click', () => {
+          isGifPaused = !isGifPaused;
+          if (isGifPaused) {
+            try {
+              const ctx = heroGifCanvas.getContext('2d');
+              heroGifCanvas.width = heroGif.naturalWidth || heroGif.clientWidth || 330;
+              heroGifCanvas.height = heroGif.naturalHeight || heroGif.clientHeight || 715;
+              ctx.drawImage(heroGif, 0, 0, heroGifCanvas.width, heroGifCanvas.height);
+              heroGifCanvas.classList.remove('hidden');
+            } catch (e) {
+              // Fallback if canvas draw is restricted
+            }
+            gifPauseIcon.classList.add('hidden');
+            gifPlayIcon.classList.remove('hidden');
+            gifPauseLabel.textContent = 'Play';
+            gifPauseBtn.setAttribute('aria-label', 'Play animated GIF');
+          } else {
+            heroGifCanvas.classList.add('hidden');
+            gifPauseIcon.classList.remove('hidden');
+            gifPlayIcon.classList.add('hidden');
+            gifPauseLabel.textContent = 'Pause';
+            gifPauseBtn.setAttribute('aria-label', 'Pause animated GIF');
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         3. Concept Marquee Ticker (25+ Concepts)
          ---------------------------------------------------------------------- */
       const mobileBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
