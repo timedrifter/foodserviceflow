@@ -68,6 +68,25 @@
     }
 
     /* ==========================================================================
+       Hero 2-Column Responsive Grid (>= 900px side-by-side, < 900px stacked)
+       ========================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      gap: 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+        gap: 3.5rem;
+      }
+    }
+
+    /* ==========================================================================
        iPhone 16 Pro Bezel & Ambient Phone Glow
        ========================================================================== */
     .phone-ambient-glow {
@@ -282,14 +301,14 @@
 
   <main>
     <!-- ======================================================================
-         2. HERO SECTION (12-Column Desktop / Stacked Mobile)
+         2. HERO SECTION (2-Column Desktop >= 900px / Stacked Mobile < 900px)
          ====================================================================== -->
     <section class="relative hero-glow pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <div class="px-4 sm:px-6 lg:px-8">
+        <div class="hero-grid">
 
-          <!-- Left Column (5 Columns) -->
-          <div class="lg:col-span-5 space-y-6 text-center lg:text-left">
+          <!-- Left Column: Copy, Dual CTAs & Trust Badges -->
+          <div class="hero-copy space-y-6 text-center md:text-left">
             <!-- Eyebrow Badge -->
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card text-xs font-semibold tracking-wide text-orange-400">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -297,80 +316,88 @@
             </div>
 
             <!-- H1 Headline -->
-            <h1 class="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-slate-50 leading-[1.1]">
-              Run Every Shift <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">Without the Chaos.</span>
+            <h1 class="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-slate-50 leading-[1.1]">
+              Run Every Shift <span class="text-orange-500">Without the Chaos.</span>
             </h1>
 
             <!-- Subheadline -->
-            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto md:mx-0">
               Guided shift timelines, sub-2-second on-device receipt OCR, and live food-cost tracking—all running 100% offline on your device. Own it for $400.
             </p>
 
-            <!-- Dual CTAs -->
-            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
-              <a href="#pricing" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 active:scale-[0.98] text-white font-semibold shadow-xl shadow-orange-500/25 transition-all">
-                Get Food Service Flow
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
+            <!-- Dual CTAs (Side-by-Side) -->
+            <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3.5 pt-2">
+              <a href="#pricing" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 active:scale-[0.98] text-white font-semibold shadow-xl shadow-orange-500/25 transition-all whitespace-nowrap">
+                Get Food Service Flow &rarr;
               </a>
-              <button type="button" onclick="openVideoModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl glass-card hover:bg-slate-800/90 active:scale-[0.98] text-slate-100 font-semibold transition-all">
-                <svg class="w-5 h-5 text-orange-400" fill="currentColor" viewBox="0 0 20 20">
+              <button type="button" onclick="openVideoModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-600/60 active:scale-[0.98] text-slate-100 font-semibold transition-all whitespace-nowrap">
+                <svg class="w-5 h-5 text-orange-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
                 </svg>
-          <!-- Right Column (7 Columns): iPhone 16 Pro Titanium Bezel + Crisp 60fps MP4 Loop -->
-          <div class="lg:col-span-7 relative flex justify-center items-center py-4">
+                Watch 3-Min Shift Demo
+              </button>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2 pt-2 text-xs sm:text-sm font-medium text-slate-400">
+              <span class="inline-flex items-center gap-1.5"><span class="text-emerald-400 font-bold">&#10003;</span> SQLite Local-First</span>
+              <span class="inline-flex items-center gap-1.5"><span class="text-emerald-400 font-bold">&#10003;</span> No Cloud Lock-In</span>
+              <span class="inline-flex items-center gap-1.5"><span class="text-emerald-400 font-bold">&#10003;</span> iOS Ready</span>
+              <span class="inline-flex items-center gap-1.5"><span class="text-orange-400 font-bold">&#9679;</span> Android Next</span>
+            </div>
+          </div>
+
+          <!-- Right Column: iPhone 16 Pro Titanium Bezel + Crisp 60fps MP4 Loop -->
+          <div class="hero-visual relative flex justify-center items-center py-6 px-4 sm:px-10">
 
             <!-- Ambient Blue/Orange Glow Behind Phone -->
             <div class="phone-ambient-glow absolute w-72 h-96 sm:w-80 sm:h-[460px] rounded-full pointer-events-none"></div>
 
-            <!-- Floating Chip 1: Offline Mode (Top-Right, cleanly outside bezel) -->
-            <div class="hidden lg:flex float-chip-1 absolute top-6 -right-2 xl:right-4 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl">
-              <span class="relative flex h-2.5 w-2.5">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-              </span>
-              <span class="text-xs font-semibold text-slate-100">Offline Mode: <span class="text-emerald-400">Active</span></span>
-            </div>
+            <!-- Phone + Floating Chips Wrapper -->
+            <div class="relative inline-block">
+              <!-- Floating Chip 1: Offline Mode (Top-Right, cleanly outside bezel) -->
+              <div class="hidden lg:flex float-chip-1 absolute -top-3 -right-14 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl whitespace-nowrap">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <span class="text-xs font-semibold text-slate-100">Offline Mode: <span class="text-emerald-400">Active</span></span>
+              </div>
 
-            <!-- Floating Chip 2: Receipt Parsed (Mid-Left, cleanly outside bezel) -->
-            <div class="hidden lg:flex float-chip-2 absolute bottom-28 -left-4 xl:left-2 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl">
-              <span class="text-orange-400">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                </svg>
-              </span>
-              <span class="text-xs font-semibold text-slate-100">Receipt Parsed: <span class="text-orange-400">1.4s &middot; Local</span></span>
-            </div>
+              <!-- Floating Chip 2: Receipt Parsed (Bottom-Left, cleanly outside bezel) -->
+              <div class="hidden lg:flex float-chip-2 absolute bottom-24 -left-24 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl whitespace-nowrap">
+                <span class="text-orange-400">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  </svg>
+                </span>
+                <span class="text-xs font-semibold text-slate-100">Receipt Parsed: <span class="text-orange-400">1.4s &middot; Local</span></span>
+              </div>
 
-            <!-- Floating Chip 3: 3-Yr Savings (Bottom-Right, cleanly outside bezel) -->
-            <div class="hidden lg:flex float-chip-3 absolute bottom-6 -right-2 xl:right-6 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl">
-              <span class="text-emerald-400 font-bold text-sm">$</span>
-              <span class="text-xs font-semibold text-slate-100">3-Yr Savings: <span class="text-emerald-400">$5,100+</span></span>
-            </div>
+              <!-- Floating Chip 3: 3-Yr Savings (Bottom-Right, cleanly outside bezel) -->
+              <div class="hidden lg:flex float-chip-3 absolute -bottom-3 -right-14 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl whitespace-nowrap">
+                <span class="text-emerald-400 font-bold text-sm">$</span>
+                <span class="text-xs font-semibold text-slate-100">3-Yr Savings: <span class="text-emerald-400">$5,100+</span></span>
+              </div>
 
-            <!-- Interactive iPhone 16 Pro Titanium Bezel + FSF_DEMO.mp4 -->
-            <div class="relative w-full max-w-[330px] rounded-[3rem] p-[10px] iphone-16-pro-bezel ring-1 ring-white/15">
-              <!-- Inner Black Glass Bezel -->
-              <div class="relative rounded-[2.45rem] bg-black p-2 overflow-hidden">
-                <!-- Screen Viewport (iPhone 16 Pro 9:19.5 Aspect Ratio, Solid Black, No Fake Dynamic Island) -->
-                <div class="relative w-full aspect-[9/19.5] rounded-[2rem] bg-black overflow-hidden flex items-center justify-center">
+              <!-- Sleek Titanium-Bezel iPhone 16 Pro Frame (No Fake Dynamic Island) -->
+              <div class="relative iphone-16-pro-bezel ring-1 ring-white/15" style="width: 300px; max-width: 100%; border-radius: 44px; padding: 10px;">
+                <!-- Screen Viewport (9:19.5 Aspect Ratio, Solid Black) -->
+                <div class="relative flex items-center justify-center" style="border-radius: 34px; overflow: hidden; background: #000; aspect-ratio: 9 / 19.5;">
                   <!-- Crisp 60fps Native HTML5 Video Loop (FSF_DEMO.mp4) -->
                   <video
                     id="heroDemoVideo"
+                    src="FSF_DEMO.mp4"
                     autoplay
                     loop
                     muted
                     playsinline
                     preload="auto"
                     style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000;"
-                  >
-                    <source src="FSF_DEMO.mp4" type="video/mp4" />
-                  </video>
+                  ></video>
 
-                  <!-- Graceful Local Preview Fallback (shown if FSF_DEMO.mp4 is not yet uploaded) -->
+                  <!-- Graceful Local Preview Fallback (shown only if FSF_DEMO.mp4 errors out) -->
                   <div id="video-fallback" class="hidden absolute inset-0 flex flex-col justify-between p-4 bg-black text-left">
-                    <!-- Simulated App Header -->
                     <div class="pt-2 pb-2 border-b border-slate-800/80">
                       <div class="flex items-center justify-between">
                         <span class="text-sm font-extrabold tracking-tight text-white">
@@ -381,7 +408,6 @@
                       <p class="text-[10px] text-slate-400 mt-1">Today &middot; 19 flows available &middot; 0/72 tasks done</p>
                     </div>
 
-                    <!-- Colored Operational Cards Preview -->
                     <div class="space-y-2.5 my-auto py-2">
                       <div class="rounded-2xl p-3 bg-gradient-to-br from-blue-600 via-indigo-500 to-pink-500 shadow-lg">
                         <p class="text-xs font-extrabold text-white tracking-wide">START DAY</p>
@@ -400,7 +426,6 @@
                       </div>
                     </div>
 
-                    <!-- Subtle Upload Note -->
                     <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2 text-center">
                       <p class="text-[10px] text-slate-300 leading-snug">
                         Upload <code class="text-orange-400 font-mono">FSF_DEMO.mp4</code> to your repo root for crisp 60fps autoplay.
@@ -454,6 +479,14 @@
          ====================================================================== -->
     <section class="py-20 lg:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Origin Story Callout -->
+        <div class="glass-card rounded-2xl p-6 sm:p-8 mb-14 border-orange-500/25 bg-gradient-to-r from-slate-800/80 via-slate-900/90 to-slate-800/80 text-center max-w-4xl mx-auto reveal">
+          <span class="inline-block px-3 py-1 rounded-full bg-orange-500/15 text-orange-400 text-xs font-bold uppercase tracking-wider mb-3">Operator Origin Story</span>
+          <p class="text-base sm:text-lg text-slate-200 leading-relaxed font-medium">
+            &ldquo;Built originally to run my own pop-up proof of concept&mdash;Food Service Flow guides you through your day and collects your business info along the way.&rdquo;
+          </p>
+        </div>
+
         <div class="text-center max-w-3xl mx-auto mb-14 reveal">
           <h2 class="text-3xl sm:text-4xl font-bold text-slate-50 mb-4">Built for Kitchen Reality, Not Corporate Bloat</h2>
           <p class="text-slate-400 text-base sm:text-lg">
