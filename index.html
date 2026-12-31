@@ -318,30 +318,14 @@
                 <svg class="w-5 h-5 text-orange-400" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
                 </svg>
-                Watch 3-Min Shift Demo
-              </button>
-            </div>
-
-            <!-- Micro-Trust Bar -->
-            <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-xs font-medium text-slate-400">
-              <span class="flex items-center gap-1.5"><span class="text-emerald-400">&#10003;</span> SQLite Local-First</span>
-              <span class="text-slate-600">&middot;</span>
-              <span class="flex items-center gap-1.5"><span class="text-emerald-400">&#10003;</span> No Cloud Lock-In</span>
-              <span class="text-slate-600">&middot;</span>
-              <span class="flex items-center gap-1.5"><span class="text-emerald-400">&#10003;</span> iOS Ready</span>
-              <span class="text-slate-600">&middot;</span>
-              <span class="flex items-center gap-1.5"><span class="text-orange-400">&#9679;</span> Android Next</span>
-            </div>
-          </div>
-
-          <!-- Right Column (7 Columns): iPhone 16 Pro Titanium Bezel + Real Animated GIF -->
+          <!-- Right Column (7 Columns): iPhone 16 Pro Titanium Bezel + Crisp 60fps MP4 Loop -->
           <div class="lg:col-span-7 relative flex justify-center items-center py-4">
 
             <!-- Ambient Blue/Orange Glow Behind Phone -->
             <div class="phone-ambient-glow absolute w-72 h-96 sm:w-80 sm:h-[460px] rounded-full pointer-events-none"></div>
 
-            <!-- Floating Chip 1: Offline Mode (Top-Right) -->
-            <div class="hidden sm:flex float-chip-1 absolute top-2 right-2 xl:right-10 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl">
+            <!-- Floating Chip 1: Offline Mode (Top-Right, cleanly outside bezel) -->
+            <div class="hidden lg:flex float-chip-1 absolute top-6 -right-2 xl:right-4 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl">
               <span class="relative flex h-2.5 w-2.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
@@ -349,8 +333,8 @@
               <span class="text-xs font-semibold text-slate-100">Offline Mode: <span class="text-emerald-400">Active</span></span>
             </div>
 
-            <!-- Floating Chip 2: Receipt Parsed (Bottom-Left) -->
-            <div class="hidden sm:flex float-chip-2 absolute bottom-20 -left-2 xl:left-6 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl">
+            <!-- Floating Chip 2: Receipt Parsed (Mid-Left, cleanly outside bezel) -->
+            <div class="hidden lg:flex float-chip-2 absolute bottom-28 -left-4 xl:left-2 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl">
               <span class="text-orange-400">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
@@ -359,70 +343,86 @@
               <span class="text-xs font-semibold text-slate-100">Receipt Parsed: <span class="text-orange-400">1.4s &middot; Local</span></span>
             </div>
 
-            <!-- Floating Chip 3: 3-Yr Savings (Bottom-Right) -->
-            <div class="hidden sm:flex float-chip-3 absolute bottom-2 right-4 xl:right-12 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl">
+            <!-- Floating Chip 3: 3-Yr Savings (Bottom-Right, cleanly outside bezel) -->
+            <div class="hidden lg:flex float-chip-3 absolute bottom-6 -right-2 xl:right-6 z-20 items-center gap-2 px-3.5 py-2 rounded-xl glass-card shadow-xl">
               <span class="text-emerald-400 font-bold text-sm">$</span>
               <span class="text-xs font-semibold text-slate-100">3-Yr Savings: <span class="text-emerald-400">$5,100+</span></span>
             </div>
 
-            <!-- Interactive iPhone 16 Pro Titanium Bezel + FSF_AGIF.gif -->
-            <div class="relative w-full max-w-[330px] rounded-[3rem] p-[10px] bg-gradient-to-b from-slate-500 via-slate-700 to-slate-800 shadow-2xl shadow-black/80 ring-1 ring-white/15">
+            <!-- Interactive iPhone 16 Pro Titanium Bezel + FSF_DEMO.mp4 -->
+            <div class="relative w-full max-w-[330px] rounded-[3rem] p-[10px] iphone-16-pro-bezel ring-1 ring-white/15">
               <!-- Inner Black Glass Bezel -->
               <div class="relative rounded-[2.45rem] bg-black p-2 overflow-hidden">
-                <!-- Dynamic Island Overlay -->
-                <div class="absolute top-4 left-1/2 -translate-x-1/2 z-20 w-24 h-6 bg-black rounded-full flex items-center justify-end px-2.5 ring-1 ring-white/10 pointer-events-none">
-                  <span class="w-2.5 h-2.5 rounded-full bg-slate-900 border border-slate-700"></span>
-                </div>
+                <!-- Screen Viewport (iPhone 16 Pro 9:19.5 Aspect Ratio, Solid Black, No Fake Dynamic Island) -->
+                <div class="relative w-full aspect-[9/19.5] rounded-[2rem] bg-black overflow-hidden flex items-center justify-center">
+                  <!-- Crisp 60fps Native HTML5 Video Loop (FSF_DEMO.mp4) -->
+                  <video
+                    id="heroDemoVideo"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    preload="auto"
+                    style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000;"
+                  >
+                    <source src="FSF_DEMO.mp4" type="video/mp4" />
+                  </video>
 
-                <!-- Screen Viewport (iPhone 16 Pro Aspect Ratio) -->
-                <div class="relative w-full aspect-[9/19.5] rounded-[2rem] bg-slate-950 overflow-hidden flex items-center justify-center">
-                  <!-- Animated GIF (FSF_AGIF.gif) -->
-                  <img
-                    id="hero-gif"
-                    src="FSF_AGIF.gif"
-                    alt="Food Service Flow iPhone screen recording"
-                    class="w-full h-full object-cover block"
-                    onerror="this.classList.add('hidden'); document.getElementById('gif-fallback').classList.remove('hidden'); document.getElementById('gif-pause-btn').classList.add('hidden');"
-                  />
-
-                  <!-- Freeze-Frame Canvas Overlay (shown when paused) -->
-                  <canvas
-                    id="hero-gif-canvas"
-                    class="hidden absolute inset-0 w-full h-full object-cover"
-                    aria-hidden="true"
-                  ></canvas>
-
-                  <!-- Polished Fallback Preview (shown if FSF_AGIF.gif is not yet in local preview) -->
-                  <div id="gif-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-slate-900 via-slate-950 to-black">
-                    <div class="w-14 h-14 rounded-2xl bg-orange-500/15 border border-orange-500/35 flex items-center justify-center text-orange-400 mb-4 shadow-lg shadow-orange-500/10">
-                      <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                      </svg>
+                  <!-- Graceful Local Preview Fallback (shown if FSF_DEMO.mp4 is not yet uploaded) -->
+                  <div id="video-fallback" class="hidden absolute inset-0 flex flex-col justify-between p-4 bg-black text-left">
+                    <!-- Simulated App Header -->
+                    <div class="pt-2 pb-2 border-b border-slate-800/80">
+                      <div class="flex items-center justify-between">
+                        <span class="text-sm font-extrabold tracking-tight text-white">
+                          Food Service <span class="text-blue-400">Flow</span>
+                        </span>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">Offline</span>
+                      </div>
+                      <p class="text-[10px] text-slate-400 mt-1">Today &middot; 19 flows available &middot; 0/72 tasks done</p>
                     </div>
-                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold uppercase tracking-wider mb-2.5">
-                      Ready for GitHub Pages
-                    </span>
-                    <h3 class="text-sm font-bold text-white mb-1.5">FSF_AGIF.gif Preview</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                      Your iPhone screen recording (<code class="text-orange-400 font-mono">FSF_AGIF.gif</code>) will play automatically here once uploaded to your GitHub Pages root alongside <code class="text-slate-300 font-mono">index.html</code>.
-                    </p>
+
+                    <!-- Colored Operational Cards Preview -->
+                    <div class="space-y-2.5 my-auto py-2">
+                      <div class="rounded-2xl p-3 bg-gradient-to-br from-blue-600 via-indigo-500 to-pink-500 shadow-lg">
+                        <p class="text-xs font-extrabold text-white tracking-wide">START DAY</p>
+                        <p class="text-[10px] text-white/90 font-semibold mt-0.5">TODAY'S FLOW: Full Operation</p>
+                        <p class="text-[9px] text-white/75 mt-1">Opening, Prep, Peak &amp; Closing</p>
+                      </div>
+                      <div class="rounded-2xl p-3 bg-gradient-to-br from-orange-500 via-rose-500 to-pink-600 shadow-lg">
+                        <p class="text-xs font-extrabold text-white tracking-wide">SOCIAL MEDIA FLOW</p>
+                        <p class="text-[10px] text-white/90 font-semibold mt-0.5">UP NEXT: Post meaningful content</p>
+                        <p class="text-[9px] text-white/75 mt-1">Daily Engagement &middot; Local Logs</p>
+                      </div>
+                      <div class="rounded-2xl p-3 bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600 shadow-lg">
+                        <p class="text-xs font-extrabold text-slate-950 tracking-wide">INVENTORY FLOW</p>
+                        <p class="text-[10px] text-slate-900 font-semibold mt-0.5">UP NEXT: Review or Update Inventory</p>
+                        <p class="text-[9px] text-slate-900/80 mt-1">Receipt OCR &middot; Live Costing</p>
+                      </div>
+                    </div>
+
+                    <!-- Subtle Upload Note -->
+                    <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2 text-center">
+                      <p class="text-[10px] text-slate-300 leading-snug">
+                        Upload <code class="text-orange-400 font-mono">FSF_DEMO.mp4</code> to your repo root for crisp 60fps autoplay.
+                      </p>
+                    </div>
                   </div>
 
-                  <!-- Bottom-Right Canvas Freeze-Frame Pause/Play Button -->
+                  <!-- Bottom-Right Native Video Pause/Play Button -->
                   <button
-                    id="gif-pause-btn"
+                    id="video-pause-btn"
                     type="button"
-                    aria-label="Pause animated GIF"
-                    title="Pause / Play GIF"
-                    class="absolute bottom-3.5 right-3.5 z-20 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-950/80 hover:bg-slate-900 text-slate-200 hover:text-white border border-slate-700/80 backdrop-blur-md text-[11px] font-semibold shadow-lg transition-all"
+                    aria-label="Pause demo video"
+                    title="Pause / Play Demo"
+                    class="absolute bottom-3.5 right-3.5 z-20 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-950/75 hover:bg-slate-900 text-slate-200 hover:text-white border border-slate-700/80 backdrop-blur-md text-[11px] font-semibold shadow-lg transition-all"
                   >
-                    <svg id="gif-pause-icon" class="w-3.5 h-3.5 text-orange-400" fill="currentColor" viewBox="0 0 20 20">
+                    <svg id="video-pause-icon" class="w-3.5 h-3.5 text-orange-400" fill="currentColor" viewBox="0 0 20 20">
                       <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
                     </svg>
-                    <svg id="gif-play-icon" class="w-3.5 h-3.5 text-emerald-400 hidden" fill="currentColor" viewBox="0 0 20 20">
+                    <svg id="video-play-icon" class="w-3.5 h-3.5 text-emerald-400 hidden" fill="currentColor" viewBox="0 0 20 20">
                       <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
                     </svg>
-                    <span id="gif-pause-label">Pause</span>
+                    <span id="video-pause-label">Pause</span>
                   </button>
                 </div>
               </div>
@@ -439,7 +439,7 @@
     <section class="py-8 border-y border-slate-400/15 bg-slate-950/60">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4 text-center">
         <p class="text-xs font-semibold uppercase tracking-widest text-slate-400">
-          100+ Pre-Built Food Concept Templates &mdash; Start Your Shift in Seconds
+          30+ Pre-Built Concept Templates &mdash; Start Your Shift in Seconds
         </p>
       </div>
       <div class="marquee-container">
@@ -1157,45 +1157,68 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       /* ----------------------------------------------------------------------
-         2. Hero GIF Canvas Freeze-Frame Pause/Play Toggle
+         1. Hero MP4 Video Loop Controls, Reduced Motion & Graceful Fallback
          ---------------------------------------------------------------------- */
-      const heroGif = document.getElementById('hero-gif');
-      const heroGifCanvas = document.getElementById('hero-gif-canvas');
-      const gifPauseBtn = document.getElementById('gif-pause-btn');
-      const gifPauseIcon = document.getElementById('gif-pause-icon');
-      const gifPlayIcon = document.getElementById('gif-play-icon');
-      const gifPauseLabel = document.getElementById('gif-pause-label');
-      let isGifPaused = false;
+      const heroVideo = document.getElementById('heroDemoVideo');
+      const videoFallback = document.getElementById('video-fallback');
+      const videoPauseBtn = document.getElementById('video-pause-btn');
+      const videoPauseIcon = document.getElementById('video-pause-icon');
+      const videoPlayIcon = document.getElementById('video-play-icon');
+      const videoPauseLabel = document.getElementById('video-pause-label');
 
-      if (gifPauseBtn && heroGif && heroGifCanvas) {
-        gifPauseBtn.addEventListener('click', () => {
-          isGifPaused = !isGifPaused;
-          if (isGifPaused) {
-            try {
-              const ctx = heroGifCanvas.getContext('2d');
-              heroGifCanvas.width = heroGif.naturalWidth || heroGif.clientWidth || 330;
-              heroGifCanvas.height = heroGif.naturalHeight || heroGif.clientHeight || 715;
-              ctx.drawImage(heroGif, 0, 0, heroGifCanvas.width, heroGifCanvas.height);
-              heroGifCanvas.classList.remove('hidden');
-            } catch (e) {
-              // Fallback if canvas draw is restricted
-            }
-            gifPauseIcon.classList.add('hidden');
-            gifPlayIcon.classList.remove('hidden');
-            gifPauseLabel.textContent = 'Play';
-            gifPauseBtn.setAttribute('aria-label', 'Play animated GIF');
-          } else {
-            heroGifCanvas.classList.add('hidden');
-            gifPauseIcon.classList.remove('hidden');
-            gifPlayIcon.classList.add('hidden');
-            gifPauseLabel.textContent = 'Pause';
-            gifPauseBtn.setAttribute('aria-label', 'Pause animated GIF');
+      function updateVideoButtonUI(isPaused) {
+        if (!videoPauseBtn) return;
+        videoPauseIcon.classList.toggle('hidden', isPaused);
+        videoPlayIcon.classList.toggle('hidden', !isPaused);
+        videoPauseLabel.textContent = isPaused ? 'Play' : 'Pause';
+        videoPauseBtn.setAttribute('aria-label', isPaused ? 'Play demo video' : 'Pause demo video');
+      }
+
+      function showVideoFallback() {
+        if (heroVideo) heroVideo.classList.add('hidden');
+        if (videoPauseBtn) videoPauseBtn.classList.add('hidden');
+        if (videoFallback) videoFallback.classList.remove('hidden');
+      }
+
+      if (heroVideo) {
+        // Trigger fallback if video or its <source> fails to load
+        heroVideo.addEventListener('error', showVideoFallback);
+        const videoSource = heroVideo.querySelector('source');
+        if (videoSource) {
+          videoSource.addEventListener('error', showVideoFallback);
+        }
+
+        // Respect prefers-reduced-motion by pausing initially
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) {
+          heroVideo.pause();
+          updateVideoButtonUI(true);
+        } else {
+          const playPromise = heroVideo.play();
+          if (playPromise !== undefined) {
+            playPromise.then(() => {
+              updateVideoButtonUI(false);
+            }).catch(() => {
+              updateVideoButtonUI(heroVideo.paused);
+            });
           }
-        });
+        }
+
+        if (videoPauseBtn) {
+          videoPauseBtn.addEventListener('click', () => {
+            if (heroVideo.paused) {
+              heroVideo.play();
+              updateVideoButtonUI(false);
+            } else {
+              heroVideo.pause();
+              updateVideoButtonUI(true);
+            }
+          });
+        }
       }
 
       /* ----------------------------------------------------------------------
-         3. Concept Marquee Ticker (25+ Concepts)
+         2. Mobile Menu Toggle
          ---------------------------------------------------------------------- */
       const mobileBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
